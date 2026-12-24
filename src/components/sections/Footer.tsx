@@ -47,15 +47,16 @@ export function Footer() {
                   <li key={product.href}>
                     <a
                       href={product.href}
-                      target="_blank"
-                      rel="noreferrer"
+                      {...(product.href.startsWith('#') ? {} : { target: '_blank', rel: 'noreferrer' })}
                       className="group inline-flex items-center gap-1 py-0.5 text-sm text-text-body transition-colors hover:text-text-heading"
                     >
                       {product.label}
-                      <ArrowUpRight
-                        size={13}
-                        className="opacity-0 transition-opacity group-hover:opacity-100"
-                      />
+                      {!product.href.startsWith('#') && (
+                        <ArrowUpRight
+                          size={13}
+                          className="opacity-0 transition-opacity group-hover:opacity-100"
+                        />
+                      )}
                     </a>
                   </li>
                 ))}

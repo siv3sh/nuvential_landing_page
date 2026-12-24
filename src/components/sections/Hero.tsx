@@ -1,7 +1,7 @@
 import { type CSSProperties, type ReactNode } from 'react';
 import { motion, type Variants } from 'framer-motion';
 import { ArrowRight, ArrowUpRight, MessageSquareText, Phone } from 'lucide-react';
-import { HERO, PROJECTS } from '@/data/content';
+import { HERO, LIVE_PROJECTS } from '@/data/content';
 import { MagneticButton } from '@/components/ui/MagneticButton';
 import { Hero3DWrapper } from '@/components/three/Hero3DWrapper';
 import { PRODUCT_THEME } from '@/components/ui/productTheme';
@@ -89,7 +89,7 @@ export function Hero() {
                 <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-500 opacity-60" />
                 <span className="relative inline-flex h-1.5 w-1.5 rounded-full bg-emerald-500" />
               </span>
-              {PROJECTS.length} live
+              {LIVE_PROJECTS.length} live
             </span>
             <span className="font-display text-sm font-medium text-text-heading">
               {HERO.badge}
@@ -153,12 +153,12 @@ export function Hero() {
               {HERO.liveLabel}
             </p>
             <div className="mt-3 flex flex-wrap gap-2">
-              {PROJECTS.map((project) => {
+              {LIVE_PROJECTS.map((project) => {
                 const theme = PRODUCT_THEME[project.kind];
                 return (
                   <a
                     key={project.kind}
-                    href={project.url}
+                    href={`https://${project.domain}`}
                     target="_blank"
                     rel="noreferrer"
                     className="group inline-flex items-center gap-2 rounded-full border border-border-subtle bg-white py-1.5 pl-1.5 pr-3.5 text-sm font-medium text-text-heading shadow-soft transition-all hover:-translate-y-0.5 hover:border-border-strong"

@@ -20,6 +20,7 @@ export default {
           tally: '#0C7A53',
           leadscore: '#2563EB',
           store: '#A2572D',
+          parcel: '#B91C3C',
         },
         text: {
           heading: '#0B1220',

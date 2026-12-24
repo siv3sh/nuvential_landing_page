@@ -1,8 +1,11 @@
 import { type ReactNode } from 'react';
 import {
   ArrowDown,
+  Clock,
+  DoorOpen,
   Lock,
   MessageSquareText,
+  Package,
   Phone,
   ShieldCheck,
   ShoppingBag,
@@ -14,10 +17,12 @@ import type { ProjectKind } from '@/data/content';
 function BrowserFrame({
   children,
   url,
+  title,
   label,
 }: {
   children: ReactNode;
-  url: string;
+  url?: string;
+  title?: string;
   label: string;
 }) {
   return (
@@ -33,8 +38,8 @@ function BrowserFrame({
           <span className="h-2.5 w-2.5 rounded-full bg-[#28C840]" />
         </div>
         <div className="flex flex-1 items-center justify-center gap-1.5 rounded-md bg-white px-3 py-1 text-[11px] font-medium text-text-muted ring-1 ring-border-subtle">
-          <Lock size={10} />
-          {url}
+          {url && <Lock size={10} />}
+          {url ?? title}
         </div>
         <span className="w-10" />
       </div>
@@ -343,6 +348,105 @@ function StoreMockup() {
   );
 }
 
+const PARCEL_HOURS = [
+  { hour: '7 am to 8 am', doors: 2 },
+  { hour: '6 pm to 7 pm', doors: 4 },
+  { hour: '7 pm to 8 pm', doors: 6, picked: true },
+  { hour: '8 pm to 9 pm', doors: 3 },
+];
+
+// Windows of the drawn tower that are lit: one per door that picked the same hour.
+const LIT_WINDOWS = [2, 5, 11, 12, 16, 21];
+const OWN_WINDOW = 12;
+
+function ParcelTower() {
+  return (
+    <svg viewBox="0 0 150 196" className="h-full max-h-52 w-full" preserveAspectRatio="xMidYMax meet">
+      <path d="M0 196v-78h24v-16h22v94zM108 196V80h20v18h22v98z" fill="#24170C" opacity=".18" />
+      <path d="M66 8h18v14H66zM74 0h2v9h-2z" fill="#24170C" />
+      <path d="M26 20h98v176H26z" fill="#24170C" />
+      {Array.from({ length: 24 }, (_, i) => (
+        <rect
+          key={i}
+          x={35 + (i % 4) * 21.5}
+          y={30 + Math.floor(i / 4) * 21}
+          width="15"
+          height="13"
+          rx="1.5"
+          fill={i === OWN_WINDOW ? '#FF5169' : LIT_WINDOWS.includes(i) ? '#FFE58A' : '#4A3019'}
+        />
+      ))}
+      <path d="M64 168h22v28H64z" fill="#E3A557" />
+      <path d="M74 168h2v28h-2z" fill="#24170C" />
+      <path d="M96 178h22v18H96z" fill="#D99B51" />
+      <path d="M105 178h4v18h-4z" fill="#C81D3A" />
+    </svg>
+  );
+}
+
+function ParcelDeskMockup() {
+  return (
+    <BrowserFrame
+      title="Parcel Desk"
+      label="Preview of Parcel Desk with sample data: a resident picks the hour a parcel comes to the door"
+    >
+      <div className="space-y-3">
+        <div className="rounded-xl bg-[#E3A557] px-3 pt-3 text-[#24170C] sm:px-4 sm:pt-4">
+          <p className="text-[11px] font-medium">Sample data · Flat B-1204</p>
+          <p className="mt-0.5 font-display text-base font-bold leading-snug sm:text-lg">
+            A parcel is waiting. When are you home?
+          </p>
+          <div className="mt-3 grid grid-cols-[1.5fr_1fr] gap-3 sm:gap-4">
+            <div className="space-y-1.5 pb-3 sm:pb-4">
+              {PARCEL_HOURS.map((slot) => (
+                <div
+                  key={slot.hour}
+                  className={`rounded-md px-2.5 py-1.5 ${
+                    slot.picked ? 'bg-[#24170C] text-white' : 'bg-white/35'
+                  }`}
+                >
+                  <p className="text-[11px] font-semibold">{slot.hour}</p>
+                  <p className="text-[10px]">
+                    {slot.doors} doors{slot.picked ? ', including yours' : ' in Tower B'}
+                  </p>
+                </div>
+              ))}
+            </div>
+            <div className="flex items-end">
+              <ParcelTower />
+            </div>
+          </div>
+        </div>
+
+        <div className="flex items-center justify-between gap-3 rounded-xl border border-border-subtle px-3 py-2.5">
+          <div className="min-w-0">
+            <p className="text-[11px] font-semibold text-text-heading">Coming to your door</p>
+            <p className="text-[10px] text-text-muted">Today, 7 pm to 8 pm</p>
+          </div>
+          <div className="shrink-0 text-right">
+            <p className="text-[10px] text-text-muted">Door code</p>
+            <p className="font-display text-lg font-bold leading-none tracking-[0.12em] text-text-heading">
+              4827
+            </p>
+          </div>
+        </div>
+
+        <div className="grid grid-cols-3 divide-x divide-border-subtle rounded-lg border border-border-subtle bg-bg-base text-[9.5px] font-medium text-text-body">
+          <span className="flex flex-col items-center justify-center gap-1 px-1 py-2 text-center sm:flex-row">
+            <Package size={11} className="shrink-0" /> Desk takes it in
+          </span>
+          <span className="flex flex-col items-center justify-center gap-1 px-1 py-2 text-center sm:flex-row">
+            <Clock size={11} className="shrink-0" /> You pick the hour
+          </span>
+          <span className="flex flex-col items-center justify-center gap-1 px-1 py-2 text-center sm:flex-row">
+            <DoorOpen size={11} className="shrink-0" /> Runner brings it
+          </span>
+        </div>
+      </div>
+    </BrowserFrame>
+  );
+}
+
 export function ProjectMockup({ kind }: { kind: ProjectKind }) {
   switch (kind) {
     case 'tally':
@@ -351,6 +455,8 @@ export function ProjectMockup({ kind }: { kind: ProjectKind }) {
       return <LeadScoreMockup />;
     case 'store':
       return <StoreMockup />;
+    case 'parcel':
+      return <ParcelDeskMockup />;
     default: {
       const unreachable: never = kind;
       return unreachable;

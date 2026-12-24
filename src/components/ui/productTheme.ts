@@ -34,4 +34,12 @@ export const PRODUCT_THEME: Record<ProjectKind, ProductTheme> = {
     panel: 'from-orange-50 via-rose-50/60 to-white',
     glow: '#FDBA8C',
   },
+  parcel: {
+    solid: 'bg-product-parcel',
+    text: 'text-product-parcel',
+    soft: 'bg-amber-50 text-amber-900 border-amber-200',
+    ring: 'hover:border-amber-200',
+    panel: 'from-amber-100/70 via-amber-50/60 to-white',
+    glow: '#FCD34D',
+  },
 };

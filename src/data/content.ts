@@ -95,7 +95,7 @@ export const SERVICES: ServiceItem[] = [
   },
 ];
 
-export type ProjectKind = 'tally' | 'leadscore' | 'store';
+export type ProjectKind = 'tally' | 'leadscore' | 'store' | 'parcel';
 
 export interface ProjectMetric {
   value: string;
@@ -110,9 +110,9 @@ export interface ProjectItem {
   description: string;
   features: string[];
   metrics: ProjectMetric[];
-  stack: string[];
-  url: string;
-  domain: string;
+  tags: string[];
+  /** Address of the live product. Leave it out while the product is launching soon. */
+  domain?: string;
 }
 
 export const PROJECTS: ProjectItem[] = [
@@ -134,8 +134,7 @@ export const PROJECTS: ProjectItem[] = [
       { value: '0', label: 'Bank passwords needed' },
       { value: '₹299', label: 'Pro plan / month' },
     ],
-    stack: ['React 19', 'FastAPI', 'Supabase Postgres', 'Recharts', 'Render'],
-    url: 'https://tally.nuential.com',
+    tags: ['React 19', 'FastAPI', 'Supabase Postgres', 'Recharts', 'Render'],
     domain: 'tally.nuential.com',
   },
   {
@@ -156,8 +155,7 @@ export const PROJECTS: ProjectItem[] = [
       { value: '100', label: 'Free leads to try' },
       { value: '₹1,999', label: 'Plans from / month' },
     ],
-    stack: ['React', 'TypeScript', 'Supabase', 'Edge Functions', 'Razorpay'],
-    url: 'https://leadscore.nuential.com',
+    tags: ['React', 'TypeScript', 'Supabase', 'Edge Functions', 'Razorpay'],
     domain: 'leadscore.nuential.com',
   },
   {
@@ -178,11 +176,34 @@ export const PROJECTS: ProjectItem[] = [
       { value: 'UPI', label: 'And cards at checkout' },
       { value: '7-day', label: 'Easy returns' },
     ],
-    stack: ['Next.js Commerce', 'Shopify Storefront API', 'Tailwind', 'Motion', 'Vercel'],
-    url: 'https://store.nuential.com',
+    tags: ['Next.js Commerce', 'Shopify Storefront API', 'Tailwind', 'Motion', 'Vercel'],
     domain: 'store.nuential.com',
   },
+  {
+    kind: 'parcel',
+    name: 'Parcel Desk',
+    category: 'Apartment societies',
+    headline: 'Your parcels, at the hour *you choose.*',
+    description:
+      'Couriers come while you’re out. The desk at your society takes the parcel in, you pick the hour you’re home, and a runner brings it up to your door.',
+    features: [
+      'A message when your parcel reaches the desk',
+      'Pick the hour, or collect it from the desk yourself',
+      'Handed over with a door code only the resident sees',
+      'One app for residents, the desk, runners and the manager',
+    ],
+    metrics: [
+      { value: '1 hour', label: 'Delivery window you pick' },
+      { value: '4-digit', label: 'Code to hand it over' },
+      { value: 'UPI', label: 'Links to pay the society' },
+    ],
+    tags: ['Residents', 'Parcel desk', 'Runners', 'Managers'],
+  },
 ];
+
+export const LIVE_PROJECTS = PROJECTS.filter(
+  (project): project is ProjectItem & { domain: string } => Boolean(project.domain),
+);
 
 export interface ProcessStep {
   number: string;
@@ -254,7 +275,7 @@ export interface CounterItem {
 }
 
 export const COUNTERS: CounterItem[] = [
-  { label: 'Products live today', value: PROJECTS.length, suffix: '' },
+  { label: 'Products live today', value: LIVE_PROJECTS.length, suffix: '' },
   { label: 'Indian banks Tally reads', value: 7, suffix: '' },
   { label: 'Free leads to try on LeadScore', value: 100, suffix: '' },
 ];
@@ -297,6 +318,7 @@ export const FOOTER = {
     { label: 'Tally', href: 'https://tally.nuential.com' },
     { label: 'LeadScore', href: 'https://leadscore.nuential.com' },
     { label: 'Nuential Store', href: 'https://store.nuential.com' },
+    { label: 'Parcel Desk (soon)', href: '#parcel' },
   ],
   socials: [
     { label: 'Founder on LinkedIn', href: 'https://linkedin.com/in/siv3sh', icon: 'linkedin' },
@@ -315,7 +337,7 @@ export const SECTIONS = {
     badge: 'Our Work',
     heading: 'Real products. *Live today.*',
     subheading:
-      'We design, engineer and run our own products. Here’s what’s in production right now.',
+      'We design, engineer and run our own products. Here’s what’s in production, and what’s launching next.',
   },
   process: {
     badge: 'How we work',
