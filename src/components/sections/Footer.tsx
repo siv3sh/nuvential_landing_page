@@ -88,7 +88,17 @@ export function Footer() {
 
         <div className="mt-10 flex flex-col items-center justify-between gap-2 border-t border-border-subtle pt-6 text-center sm:mt-12 sm:flex-row sm:gap-4">
           <p className="text-sm text-text-muted">{FOOTER.copyright}</p>
-          <p className="text-sm text-text-muted">Built with care by Nuential</p>
+          <p className="text-sm text-text-muted">
+            Founded by{' '}
+            <a
+              href="https://www.sivesh-pb.com"
+              target="_blank"
+              rel="noreferrer"
+              className="inline-block py-0.5 text-text-body transition-colors hover:text-text-heading"
+            >
+              Sivesh PB
+            </a>
+          </p>
         </div>
       </div>
     </footer>
