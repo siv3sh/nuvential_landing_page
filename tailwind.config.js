@@ -17,14 +17,14 @@ export default {
           amber: '#F59E0B',
         },
         product: {
-          tally: '#0F8A5F',
+          tally: '#0C7A53',
           leadscore: '#2563EB',
-          store: '#B8683A',
+          store: '#A2572D',
         },
         text: {
           heading: '#0B1220',
           body: '#4B5563',
-          muted: '#8A93A3',
+          muted: '#667085',
         },
         border: {
           subtle: '#E8E8E2',
@@ -65,10 +65,10 @@ export default {
         },
         marquee: {
           '0%': { transform: 'translateX(0)' },
-          '100%': { transform: 'translateX(-50%)' },
+          '100%': { transform: 'translateX(-100%)' },
         },
         'marquee-reverse': {
-          '0%': { transform: 'translateX(-50%)' },
+          '0%': { transform: 'translateX(-100%)' },
           '100%': { transform: 'translateX(0)' },
         },
         'mesh-drift': {

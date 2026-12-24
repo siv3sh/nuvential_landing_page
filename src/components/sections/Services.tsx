@@ -1,5 +1,4 @@
 import { motion, type Variants } from 'framer-motion';
-import { ArrowUpRight } from 'lucide-react';
 import { SERVICES, SECTIONS, type ServiceItem } from '@/data/content';
 import { SectionHeading } from '@/components/ui/SectionHeading';
 import { TiltCard } from '@/components/ui/TiltCard';
@@ -66,16 +65,10 @@ function ServiceCard({ service, index }: { service: ServiceItem; index: number }
             }`}
           />
 
-          <div className="relative flex items-start justify-between">
-            <div
-              className={`inline-flex h-11 w-11 items-center justify-center rounded-2xl ring-1 sm:h-12 sm:w-12 ${accent.icon}`}
-            >
-              <Icon size={22} />
-            </div>
-            <ArrowUpRight
-              size={20}
-              className="hidden text-text-muted opacity-0 transition-all duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:opacity-100 sm:block"
-            />
+          <div
+            className={`relative inline-flex h-11 w-11 items-center justify-center rounded-2xl ring-1 sm:h-12 sm:w-12 ${accent.icon}`}
+          >
+            <Icon size={22} />
           </div>
 
           <div className="relative mt-5 sm:mt-6">

@@ -1,11 +1,10 @@
 import { FOOTER } from '@/data/content';
-import { Linkedin, Github, Twitter, ArrowUpRight } from 'lucide-react';
+import { Linkedin, Github, ArrowUpRight } from 'lucide-react';
 import { Logo } from '@/components/ui/Logo';
 
 const socialIcons: Record<string, typeof Linkedin> = {
   linkedin: Linkedin,
   github: Github,
-  x: Twitter,
 };
 
 export function Footer() {
@@ -22,9 +21,9 @@ export function Footer() {
 
           <div className="grid grid-cols-2 gap-x-6 gap-y-8 sm:grid-cols-3 sm:gap-14">
             <div>
-              <h4 className="mb-3 font-display text-sm font-semibold text-text-heading">
+              <h3 className="mb-3 font-display text-sm font-semibold text-text-heading">
                 Navigation
-              </h4>
+              </h3>
               <ul className="space-y-2">
                 {FOOTER.links.map((link) => (
                   <li key={link.href}>
@@ -40,9 +39,9 @@ export function Footer() {
             </div>
 
             <div>
-              <h4 className="mb-3 font-display text-sm font-semibold text-text-heading">
+              <h3 className="mb-3 font-display text-sm font-semibold text-text-heading">
                 Our products
-              </h4>
+              </h3>
               <ul className="space-y-2">
                 {FOOTER.products.map((product) => (
                   <li key={product.href}>
@@ -64,9 +63,9 @@ export function Footer() {
             </div>
 
             <div>
-              <h4 className="mb-3 font-display text-sm font-semibold text-text-heading">
+              <h3 className="mb-3 font-display text-sm font-semibold text-text-heading">
                 Connect
-              </h4>
+              </h3>
               <div className="flex gap-2.5">
                 {FOOTER.socials.map((social) => {
                   const Icon = socialIcons[social.icon] ?? Linkedin;
@@ -74,6 +73,8 @@ export function Footer() {
                     <a
                       key={social.label}
                       href={social.href}
+                      target="_blank"
+                      rel="noreferrer"
                       aria-label={social.label}
                       className="flex h-11 w-11 items-center justify-center rounded-full border border-border-subtle bg-white text-text-body shadow-soft transition-all duration-300 hover:border-brand-primary/30 hover:text-brand-primary sm:h-10 sm:w-10"
                     >

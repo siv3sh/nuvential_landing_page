@@ -253,7 +253,7 @@ export function Hero() {
                 <p className="font-display text-sm font-semibold text-text-heading">
                   Tripod Pleated Lamp
                 </p>
-                <p className="text-xs font-semibold text-text-body">₹547</p>
+                <p className="text-xs font-semibold text-text-body">₹999</p>
               </div>
             </div>
           </FloatingCard>

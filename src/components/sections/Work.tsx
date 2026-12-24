@@ -84,15 +84,14 @@ function ProjectCard({ project, index }: { project: ProjectItem; index: number }
             {project.metrics.map((metric) => (
               <div
                 key={metric.label}
-                className="min-w-0 rounded-2xl border border-white bg-white/80 p-3 shadow-soft backdrop-blur-sm sm:p-3.5"
+                className="flex min-w-0 flex-col-reverse justify-end rounded-2xl border border-white bg-white/80 p-3 shadow-soft backdrop-blur-sm sm:p-3.5"
               >
-                <dt className="sr-only">{metric.label}</dt>
+                <dt className="mt-1 text-[11px] leading-snug text-text-body sm:text-xs">
+                  {metric.label}
+                </dt>
                 <dd className={`font-display text-lg font-bold sm:text-2xl ${theme.text}`}>
                   {metric.value}
                 </dd>
-                <p className="mt-1 text-[11px] leading-snug text-text-body sm:text-xs">
-                  {metric.label}
-                </p>
               </div>
             ))}
           </dl>

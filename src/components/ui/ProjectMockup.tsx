@@ -11,9 +11,21 @@ import {
 } from 'lucide-react';
 import type { ProjectKind } from '@/data/content';
 
-function BrowserFrame({ children, url }: { children: ReactNode; url: string }) {
+function BrowserFrame({
+  children,
+  url,
+  label,
+}: {
+  children: ReactNode;
+  url: string;
+  label: string;
+}) {
   return (
-    <div className="overflow-hidden rounded-2xl border border-border-subtle bg-white shadow-lifted">
+    <div
+      role="img"
+      aria-label={label}
+      className="overflow-hidden rounded-2xl border border-border-subtle bg-white shadow-lifted"
+    >
       <div className="flex items-center gap-3 border-b border-border-subtle bg-bg-elevated/70 px-4 py-2.5">
         <div className="flex gap-1.5">
           <span className="h-2.5 w-2.5 rounded-full bg-[#FF5F57]" />
@@ -49,11 +61,14 @@ const TALLY_MONTHS = [
 
 function TallyMockup() {
   return (
-    <BrowserFrame url="tally.nuential.com/dashboard">
+    <BrowserFrame
+      url="tally.nuential.com/dashboard"
+      label="Tally dashboard with sample data: a bank SMS turned into a categorised transaction"
+    >
       <div className="space-y-3.5">
         <div className="flex items-center justify-between">
           <div>
-            <p className="text-[11px] font-medium text-text-muted">September 2026</p>
+            <p className="text-[11px] font-medium text-text-muted">Sample data</p>
             <p className="font-display text-base font-semibold text-text-heading">Dashboard</p>
           </div>
           <span className="flex items-center gap-1.5 rounded-full bg-emerald-50 px-2.5 py-1 text-[11px] font-semibold text-emerald-700">
@@ -159,7 +174,10 @@ const LEADS = [
 
 function LeadScoreMockup() {
   return (
-    <BrowserFrame url="leadscore.nuential.com/dashboard">
+    <BrowserFrame
+      url="leadscore.nuential.com/dashboard"
+      label="LeadScore call list with sample data: leads ranked by score and priority"
+    >
       <div className="space-y-3">
         <div className="flex items-center justify-between gap-3">
           <div className="flex items-center gap-2">
@@ -167,7 +185,7 @@ function LeadScoreMockup() {
               <span className="absolute right-0.5 h-3 w-3 rounded-full bg-white" />
             </span>
             <p className="text-[11px] font-medium text-text-body">
-              Highest scores first — call or WhatsApp these today.
+              Highest scores first. Call or WhatsApp these today.
             </p>
           </div>
         </div>
@@ -233,7 +251,7 @@ function LeadScoreMockup() {
         </div>
 
         <p className="text-center text-[10px] text-text-muted">
-          Ranked by a model trained on your own won / lost history
+          Sample data. Ranked by a model trained on your own won / lost history.
         </p>
       </div>
     </BrowserFrame>
@@ -241,14 +259,17 @@ function LeadScoreMockup() {
 }
 
 const STORE_PRODUCTS = [
-  { name: 'Tripod Pleated Table Lamp', price: '₹547', category: 'Lighting', image: '/work/store/tripod-lamp.webp' },
-  { name: 'Boho Wall Art Set of 3', price: '₹273', category: 'Wall', image: '/work/store/boho-wall-art.webp' },
-  { name: 'Chai Biscuit Scented Candle', price: '₹156', category: 'Decor', image: '/work/store/chai-candle.webp' },
+  { name: 'Tripod Pleated Table Lamp', category: 'Lighting', image: '/work/store/tripod-lamp.webp' },
+  { name: 'Boho Wall Art Set of 3', category: 'Wall', image: '/work/store/boho-wall-art.webp' },
+  { name: 'Chai Biscuit Scented Candle', category: 'Decor', image: '/work/store/chai-candle.webp' },
 ];
 
 function StoreMockup() {
   return (
-    <BrowserFrame url="store.nuential.com">
+    <BrowserFrame
+      url="store.nuential.com"
+      label="Nuential Store home page with wall art, lighting and decor"
+    >
       <div className="space-y-3.5">
         <div className="flex items-center justify-between">
           <span className="font-display text-base font-bold tracking-tight text-text-heading">
@@ -302,7 +323,6 @@ function StoreMockup() {
               <p className="line-clamp-2 text-[11px] font-semibold leading-snug text-text-heading">
                 {product.name}
               </p>
-              <p className="text-[11px] font-bold text-text-body">{product.price}</p>
             </div>
           ))}
         </div>

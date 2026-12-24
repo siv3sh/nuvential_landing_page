@@ -10,7 +10,7 @@ interface CounterProps {
 
 export function Counter({ value, suffix = '', duration = 2000 }: CounterProps) {
   const ref = useRef<HTMLSpanElement>(null);
-  const inView = useInView(ref, { once: true, margin: '-40px' });
+  const inView = useInView(ref, { once: true, margin: '80px' });
   const count = useCountUp(value, duration, inView);
 
   return (

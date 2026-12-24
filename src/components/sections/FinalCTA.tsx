@@ -1,6 +1,6 @@
-import { useState, type FormEvent } from 'react';
+import { useCallback, useRef, useState, type FormEvent } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Mail, CheckCircle2, ArrowRight, Loader2 } from 'lucide-react';
+import { Mail, ArrowRight, Copy, Check } from 'lucide-react';
 import { CONTACT } from '@/data/content';
 
 const EASE = [0.22, 1, 0.36, 1] as const;
@@ -19,7 +19,20 @@ interface FormErrors {
   message?: string;
 }
 
-type Status = 'idle' | 'submitting' | 'success';
+const FIELDS = ['name', 'email', 'projectType', 'message'] as const;
+
+function buildEmail(data: FormData) {
+  const subject = `Project enquiry: ${data.projectType}`;
+  const body = [
+    data.message.trim(),
+    '',
+    `Name: ${data.name.trim()}`,
+    `Email: ${data.email.trim()}`,
+    `Project type: ${data.projectType}`,
+  ].join('\r\n');
+  const href = `mailto:${CONTACT.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+  return { subject, body, href };
+}
 
 export function FinalCTA() {
   const [formData, setFormData] = useState<FormData>({
@@ -29,7 +42,12 @@ export function FinalCTA() {
     message: '',
   });
   const [errors, setErrors] = useState<FormErrors>({});
-  const [status, setStatus] = useState<Status>('idle');
+  const [emailOpened, setEmailOpened] = useState(false);
+  const [copied, setCopied] = useState(false);
+  const formRef = useRef<HTMLFormElement>(null);
+  const email = buildEmail(formData);
+  // Stable, so it runs once when the heading appears and not on every render.
+  const focusOnMount = useCallback((el: HTMLElement | null) => el?.focus({ preventScroll: true }), []);
 
   function validate(): boolean {
     const newErrors: FormErrors = {};
@@ -42,14 +60,28 @@ export function FinalCTA() {
     if (!formData.projectType) newErrors.projectType = 'Please select a project type';
     if (!formData.message.trim()) newErrors.message = 'Please tell us about your project';
     setErrors(newErrors);
-    return Object.keys(newErrors).length === 0;
+    const firstInvalid = FIELDS.find((field) => newErrors[field]);
+    if (firstInvalid) {
+      formRef.current?.querySelector<HTMLElement>(`#${firstInvalid}`)?.focus();
+    }
+    return !firstInvalid;
   }
 
   function handleSubmit(e: FormEvent) {
     e.preventDefault();
     if (!validate()) return;
-    setStatus('submitting');
-    setTimeout(() => setStatus('success'), 1500);
+    window.location.href = email.href;
+    setCopied(false);
+    setEmailOpened(true);
+  }
+
+  async function copyMessage() {
+    try {
+      await navigator.clipboard.writeText(`To: ${CONTACT.email}\nSubject: ${email.subject}\n\n${email.body}`);
+      setCopied(true);
+    } catch {
+      setCopied(false);
+    }
   }
 
   function handleChange(field: keyof FormData, value: string) {
@@ -115,7 +147,7 @@ export function FinalCTA() {
           className="rounded-3xl border border-border-subtle bg-white p-5 shadow-lifted sm:rounded-4xl sm:p-7 lg:p-10"
         >
           <AnimatePresence mode="wait">
-            {status === 'success' ? (
+            {emailOpened ? (
               <motion.div
                 key="success"
                 initial={{ opacity: 0, scale: 0.95 }}
@@ -128,27 +160,50 @@ export function FinalCTA() {
                   animate={{ scale: 1, rotate: 0 }}
                   transition={{ duration: 0.6, ease: EASE, delay: 0.1 }}
                 >
-                  <CheckCircle2 size={64} className="text-emerald-500" />
+                  <span className="flex h-16 w-16 items-center justify-center rounded-full bg-indigo-50 text-brand-primary ring-1 ring-indigo-100">
+                    <Mail size={28} />
+                  </span>
                 </motion.div>
-                <h3 className="mt-6 text-2xl font-bold text-text-heading">
-                  Thank you, {formData.name.split(' ')[0]}!
+                <h3
+                  ref={focusOnMount}
+                  tabIndex={-1}
+                  className="mt-6 text-2xl font-bold text-text-heading focus:outline-none"
+                >
+                  Now press Send in your email app
                 </h3>
                 <p className="mt-3 max-w-sm text-base text-text-body">
-                  We've received your message and will get back to you within one business day.
+                  Your message is written and addressed to {CONTACT.email}. It reaches us once you
+                  send it from there.
                 </p>
+                <p className="mt-6 text-sm text-text-body">Email app didn’t open?</p>
+                <div className="mt-3 flex flex-wrap justify-center gap-2">
+                  <button
+                    type="button"
+                    onClick={copyMessage}
+                    className="inline-flex items-center gap-2 rounded-full border border-border-strong bg-white px-5 py-3 text-sm font-medium text-text-heading shadow-soft transition-colors hover:border-text-heading/30"
+                  >
+                    {copied ? <Check size={16} /> : <Copy size={16} />}
+                    <span aria-live="polite">{copied ? 'Message copied' : 'Copy the message'}</span>
+                  </button>
+                  <a
+                    href={email.href}
+                    className="inline-flex items-center gap-2 rounded-full border border-border-strong bg-white px-5 py-3 text-sm font-medium text-text-heading shadow-soft transition-colors hover:border-text-heading/30"
+                  >
+                    Try again
+                  </a>
+                </div>
                 <button
-                  onClick={() => {
-                    setStatus('idle');
-                    setFormData({ name: '', email: '', projectType: '', message: '' });
-                  }}
-                  className="mt-8 text-sm font-medium text-brand-primary hover:text-text-heading"
+                  type="button"
+                  onClick={() => setEmailOpened(false)}
+                  className="mt-5 py-2 text-sm font-medium text-brand-primary hover:text-text-heading"
                 >
-                  Send another message
+                  Back to the form
                 </button>
               </motion.div>
             ) : (
               <motion.form
                 key="form"
+                ref={formRef}
                 onSubmit={handleSubmit}
                 initial={{ opacity: 1 }}
                 exit={{ opacity: 0, scale: 0.95 }}
@@ -168,10 +223,12 @@ export function FinalCTA() {
                     enterKeyHint="next"
                     value={formData.name}
                     onChange={(e) => handleChange('name', e.target.value)}
+                    aria-invalid={!!errors.name}
+                    aria-describedby={errors.name ? 'name-error' : undefined}
                     placeholder="Your name"
                     className={`${inputClass} ${errors.name ? 'border-rose-300' : ''}`}
                   />
-                  {errors.name && <p className="mt-1.5 text-sm text-rose-600">{errors.name}</p>}
+                  {errors.name && <p id="name-error" className="mt-1.5 text-sm text-rose-600">{errors.name}</p>}
                 </div>
 
                 {/* Email */}
@@ -188,10 +245,12 @@ export function FinalCTA() {
                     enterKeyHint="next"
                     value={formData.email}
                     onChange={(e) => handleChange('email', e.target.value)}
+                    aria-invalid={!!errors.email}
+                    aria-describedby={errors.email ? 'email-error' : undefined}
                     placeholder="you@company.com"
                     className={`${inputClass} ${errors.email ? 'border-rose-300' : ''}`}
                   />
-                  {errors.email && <p className="mt-1.5 text-sm text-rose-600">{errors.email}</p>}
+                  {errors.email && <p id="email-error" className="mt-1.5 text-sm text-rose-600">{errors.email}</p>}
                 </div>
 
                 {/* Project type */}
@@ -203,6 +262,8 @@ export function FinalCTA() {
                     id="projectType"
                     value={formData.projectType}
                     onChange={(e) => handleChange('projectType', e.target.value)}
+                    aria-invalid={!!errors.projectType}
+                    aria-describedby={errors.projectType ? 'projectType-error' : undefined}
                     className={`${inputClass} ${errors.projectType ? 'border-rose-300' : ''} ${
                       !formData.projectType ? 'text-text-muted' : ''
                     }`}
@@ -217,7 +278,7 @@ export function FinalCTA() {
                     ))}
                   </select>
                   {errors.projectType && (
-                    <p className="mt-1.5 text-sm text-rose-600">{errors.projectType}</p>
+                    <p id="projectType-error" className="mt-1.5 text-sm text-rose-600">{errors.projectType}</p>
                   )}
                 </div>
 
@@ -231,31 +292,26 @@ export function FinalCTA() {
                     rows={4}
                     value={formData.message}
                     onChange={(e) => handleChange('message', e.target.value)}
-                    placeholder="Tell us about your project, timeline, and goals..."
+                    aria-invalid={!!errors.message}
+                    aria-describedby={errors.message ? 'message-error' : undefined}
+                    maxLength={1500}
+                    placeholder="What are you building, for whom, and by when?"
                     className={`${inputClass} resize-none ${errors.message ? 'border-rose-300' : ''}`}
                   />
-                  {errors.message && <p className="mt-1.5 text-sm text-rose-600">{errors.message}</p>}
+                  {errors.message && <p id="message-error" className="mt-1.5 text-sm text-rose-600">{errors.message}</p>}
                 </div>
 
                 {/* Submit */}
                 <button
                   type="submit"
-                  disabled={status === 'submitting'}
-                  className="flex w-full items-center justify-center gap-2 rounded-full bg-text-heading px-6 py-3.5 font-display text-base font-medium text-white shadow-lifted transition-colors duration-300 hover:bg-brand-primary disabled:opacity-60"
+                  className="flex w-full items-center justify-center gap-2 rounded-full bg-text-heading px-6 py-3.5 font-display text-base font-medium text-white shadow-lifted transition-colors duration-300 hover:bg-brand-primary"
                 >
-                  {status === 'submitting' ? (
-                    <>
-                      <Loader2 size={18} className="animate-spin" />
-                      Sending...
-                    </>
-                  ) : (
-                    <>
-                      Send message
-                      <ArrowRight size={18} />
-                    </>
-                  )}
+                  Continue in your email app
+                  <ArrowRight size={18} />
                 </button>
-
+                <p className="text-center text-sm text-text-muted">
+                  This opens an email to {CONTACT.email} with your details filled in.
+                </p>
               </motion.form>
             )}
           </AnimatePresence>

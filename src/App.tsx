@@ -1,3 +1,4 @@
+import { MotionConfig } from 'framer-motion';
 import { useLenis } from '@/hooks/useLenis';
 import { GradientMesh } from '@/components/ui/GradientMesh';
 import { Navbar } from '@/components/sections/Navbar';
@@ -14,20 +15,28 @@ function App() {
   useLenis();
 
   return (
-    <div className="relative min-h-screen bg-bg-base">
-      <GradientMesh />
-      <Navbar />
-      <main>
-        <Hero />
-        <TrustStrip />
-        <Work />
-        <Services />
-        <Process />
-        <WhyNuential />
-        <FinalCTA />
-      </main>
-      <Footer />
-    </div>
+    <MotionConfig reducedMotion="user">
+      <div className="relative min-h-screen bg-bg-base">
+        <a
+          href="#main"
+          className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[60] focus:rounded-full focus:bg-text-heading focus:px-5 focus:py-3 focus:text-sm focus:font-medium focus:text-white"
+        >
+          Skip to content
+        </a>
+        <GradientMesh />
+        <Navbar />
+        <main id="main" tabIndex={-1} className="focus:outline-none">
+          <Hero />
+          <TrustStrip />
+          <Work />
+          <Services />
+          <Process />
+          <WhyNuential />
+          <FinalCTA />
+        </main>
+        <Footer />
+      </div>
+    </MotionConfig>
   );
 }
 

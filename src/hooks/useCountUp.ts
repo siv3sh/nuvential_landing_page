@@ -5,17 +5,16 @@ export function useCountUp(
   duration = 2000,
   start = false
 ): number {
-  const [value, setValue] = useState(0);
+  // Start from the real number, so prerendered HTML never shows a zero.
+  const [value, setValue] = useState(target);
 
   useEffect(() => {
     if (!start) return;
 
     const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    if (prefersReduced) {
-      setValue(target);
-      return;
-    }
+    if (prefersReduced) return;
 
+    let frameId: number;
     let startTime: number | null = null;
 
     const animate = (timestamp: number) => {
@@ -26,13 +25,14 @@ export function useCountUp(
       setValue(Math.round(eased * target));
 
       if (progress < 1) {
-        requestAnimationFrame(animate);
+        frameId = requestAnimationFrame(animate);
       } else {
         setValue(target);
       }
     };
 
-    requestAnimationFrame(animate);
+    frameId = requestAnimationFrame(animate);
+    return () => cancelAnimationFrame(frameId);
   }, [target, duration, start]);
 
   return value;

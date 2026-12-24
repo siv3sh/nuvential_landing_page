@@ -58,7 +58,7 @@ export const SERVICES: ServiceItem[] = [
     icon: Boxes,
     title: 'Custom SaaS Development',
     description:
-      'Multi-tenant SaaS platforms built for scale — billing, auth, dashboards, and the full product surface.',
+      'Multi-tenant SaaS platforms built for scale, with billing, auth, dashboards and the full product surface.',
     accent: 'primary',
     span: 'lg:col-span-2',
   },
@@ -77,7 +77,7 @@ export const SERVICES: ServiceItem[] = [
   {
     icon: Palette,
     title: 'UI/UX & Motion Design',
-    description: 'Interfaces that feel alive — interaction design, prototyping, and motion that builds trust.',
+    description: 'Interaction design, prototyping and motion that make a product clear and pleasant to use.',
     accent: 'coral',
   },
   {
@@ -89,7 +89,7 @@ export const SERVICES: ServiceItem[] = [
   {
     icon: Rocket,
     title: 'MVP to Launch Support',
-    description: 'From first prototype to production launch — we stay with you through every iteration.',
+    description: 'From first prototype to production launch, we stay with you through every iteration.',
     accent: 'violet',
     span: 'lg:col-span-2',
   },
@@ -122,16 +122,16 @@ export const PROJECTS: ProjectItem[] = [
     category: 'Personal finance · India',
     headline: 'The UPI/SMS ledger that *doesn’t lie.*',
     description:
-      'Your phone already gets “Rs 500 spent…” alerts. Tally forwards those bank SMS to a private link, parses every rupee, and turns them into a Dashboard, Spending and Transactions view — no bank password, ever.',
+      'Your phone already gets “Rs 500 spent…” alerts. Tally forwards those bank SMS to a private link, parses every rupee, and turns them into a Dashboard, Spending and Transactions view. No bank password, ever.',
     features: [
       'Parses SMS from HDFC, ICICI, SBI, Axis, Kotak, Federal & SIB',
       'Auto-categorised spending that remembers your corrections',
       'Monthly debit/credit charts and top merchants',
-      'iPhone Shortcuts & Android MacroDroid capture — no net-banking login',
+      'iPhone Shortcuts & Android MacroDroid capture, no net-banking login',
     ],
     metrics: [
       { value: '7', label: 'Indian banks parsed' },
-      { value: '₹0', label: 'Bank passwords needed' },
+      { value: '0', label: 'Bank passwords needed' },
       { value: '₹299', label: 'Pro plan / month' },
     ],
     stack: ['React 19', 'FastAPI', 'Supabase Postgres', 'Recharts', 'Render'],
@@ -146,7 +146,7 @@ export const PROJECTS: ProjectItem[] = [
     description:
       'Not another CRM. Upload the Google Sheet or CSV you already keep and get a daily call & WhatsApp list, ranked by what actually converted for your business before.',
     features: [
-      'CSV, Excel or live Google Sheet sync — columns auto-matched',
+      'CSV, Excel or live Google Sheet sync, columns auto-matched',
       'In-browser logistic-regression model scores every lead 0–100',
       'High / Medium / Low priority with a suggested next step',
       'One-tap WhatsApp & call from each row, plus scored CSV export',
@@ -166,7 +166,7 @@ export const PROJECTS: ProjectItem[] = [
     category: 'D2C e-commerce · Home decor',
     headline: 'A room you *want to stay in.*',
     description:
-      'An editorial home-decor storefront for Indian rooms — curated wall art, lighting and decor priced in INR, with pan-India delivery and a Shopify admin simple enough for a solo founder.',
+      'An editorial home-decor storefront for Indian rooms: curated wall art, lighting and decor priced in INR, with pan-India delivery and a Shopify admin simple enough for a solo founder.',
     features: [
       'Shop by room: Wall, Lighting, Decor, Soft & floor',
       'Multi-image galleries, variants and INR pricing from Shopify',
@@ -175,7 +175,7 @@ export const PROJECTS: ProjectItem[] = [
     ],
     metrics: [
       { value: '21', label: 'Curated products at launch' },
-      { value: '₹97', label: 'Starting price' },
+      { value: 'UPI', label: 'And cards at checkout' },
       { value: '7-day', label: 'Easy returns' },
     ],
     stack: ['Next.js Commerce', 'Shopify Storefront API', 'Tailwind', 'Motion', 'Vercel'],
@@ -227,13 +227,13 @@ export interface WhyCard {
 export const WHY_CARDS: WhyCard[] = [
   {
     icon: Layers,
-    title: 'Idea to launch, one team',
-    description: 'No hand-offs between agencies. The team that designs your product builds it.',
+    title: 'Idea to launch, one place',
+    description: 'No hand-offs between agencies. Whoever designs your product also builds it.',
   },
   {
     icon: Brain,
     title: 'AI-first engineering',
-    description: 'We build with AI at the core — not bolted on after the fact.',
+    description: 'We build with AI at the core, not bolted on after the fact.',
   },
   {
     icon: MessageSquare,
@@ -254,9 +254,9 @@ export interface CounterItem {
 }
 
 export const COUNTERS: CounterItem[] = [
-  { label: 'Products live in production', value: 3, suffix: '' },
-  { label: 'Years of Experience', value: 5, suffix: '+' },
-  { label: 'Avg. Time to MVP', value: 8, suffix: ' wks' },
+  { label: 'Products live today', value: PROJECTS.length, suffix: '' },
+  { label: 'Indian banks Tally reads', value: 7, suffix: '' },
+  { label: 'Free leads to try on LeadScore', value: 100, suffix: '' },
 ];
 
 export const WHY_SECTION = {
@@ -267,7 +267,7 @@ export const WHY_SECTION = {
 export const CONTACT = {
   heading: 'Have an idea?',
   subheading: "Let's build it.",
-  description: 'Tell us about your project. We\'ll get back to you within one business day.',
+  description: 'Tell us about your project. We usually reply within two working days.',
   email: 'hello@nuential.com',
   nextSteps: [
     'A short call to understand your idea and your users',
@@ -299,11 +299,10 @@ export const FOOTER = {
     { label: 'Nuential Store', href: 'https://store.nuential.com' },
   ],
   socials: [
-    { label: 'LinkedIn', href: '#', icon: 'linkedin' },
-    { label: 'GitHub', href: '#', icon: 'github' },
-    { label: 'X', href: '#', icon: 'x' },
+    { label: 'Founder on LinkedIn', href: 'https://linkedin.com/in/siv3sh', icon: 'linkedin' },
+    { label: 'Founder on GitHub', href: 'https://github.com/siv3sh', icon: 'github' },
   ],
-  copyright: '© 2026 Nuential. All rights reserved.',
+  copyright: '© Nuential. All rights reserved.',
 };
 
 export const SECTIONS = {
@@ -314,9 +313,9 @@ export const SECTIONS = {
   },
   work: {
     badge: 'Our Work',
-    heading: 'Real products. Real users. *Live today.*',
+    heading: 'Real products. *Live today.*',
     subheading:
-      'We don’t just build for clients — we design, engineer and run our own products. Here’s what’s in production right now.',
+      'We design, engineer and run our own products. Here’s what’s in production right now.',
   },
   process: {
     badge: 'How we work',
