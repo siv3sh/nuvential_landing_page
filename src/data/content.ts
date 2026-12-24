@@ -117,6 +117,26 @@ export interface ProjectItem {
 
 export const PROJECTS: ProjectItem[] = [
   {
+    kind: 'parcel',
+    name: 'Parcel Desk',
+    category: 'Apartment societies',
+    headline: 'Your parcels, at the hour *you choose.*',
+    description:
+      'Couriers come while you’re out. The desk at your society takes the parcel in, you pick the hour you’re home, and a runner brings it up to your door.',
+    features: [
+      'A message when your parcel reaches the desk',
+      'Pick the hour, or collect it from the desk yourself',
+      'Handed over with a door code only the resident sees',
+      'One app for residents, the desk, runners and the manager',
+    ],
+    metrics: [
+      { value: '1 hour', label: 'Delivery window you pick' },
+      { value: '4-digit', label: 'Code to hand it over' },
+      { value: 'UPI', label: 'Links to pay the society' },
+    ],
+    tags: ['Residents', 'Parcel desk', 'Runners', 'Managers'],
+  },
+  {
     kind: 'tally',
     name: 'Tally',
     category: 'Personal finance · India',
@@ -178,26 +198,6 @@ export const PROJECTS: ProjectItem[] = [
     ],
     tags: ['Next.js Commerce', 'Shopify Storefront API', 'Tailwind', 'Motion', 'Vercel'],
     domain: 'store.nuential.com',
-  },
-  {
-    kind: 'parcel',
-    name: 'Parcel Desk',
-    category: 'Apartment societies',
-    headline: 'Your parcels, at the hour *you choose.*',
-    description:
-      'Couriers come while you’re out. The desk at your society takes the parcel in, you pick the hour you’re home, and a runner brings it up to your door.',
-    features: [
-      'A message when your parcel reaches the desk',
-      'Pick the hour, or collect it from the desk yourself',
-      'Handed over with a door code only the resident sees',
-      'One app for residents, the desk, runners and the manager',
-    ],
-    metrics: [
-      { value: '1 hour', label: 'Delivery window you pick' },
-      { value: '4-digit', label: 'Code to hand it over' },
-      { value: 'UPI', label: 'Links to pay the society' },
-    ],
-    tags: ['Residents', 'Parcel desk', 'Runners', 'Managers'],
   },
 ];
 
@@ -315,10 +315,10 @@ export const FOOTER = {
     { label: 'Contact', href: '#contact' },
   ],
   products: [
+    { label: 'Parcel Desk (soon)', href: '#parcel' },
     { label: 'Tally', href: 'https://tally.nuential.com' },
     { label: 'LeadScore', href: 'https://leadscore.nuential.com' },
     { label: 'Nuential Store', href: 'https://store.nuential.com' },
-    { label: 'Parcel Desk (soon)', href: '#parcel' },
   ],
   socials: [
     { label: 'Founder on LinkedIn', href: 'https://linkedin.com/in/siv3sh', icon: 'linkedin' },
