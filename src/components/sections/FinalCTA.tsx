@@ -1,5 +1,5 @@
 import { useCallback, useRef, useState, type FormEvent } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
+import { m, AnimatePresence } from 'framer-motion';
 import { Mail, MessageCircle, ArrowRight, Copy, Check } from 'lucide-react';
 import { CONTACT } from '@/data/content';
 
@@ -90,7 +90,7 @@ export function FinalCTA() {
   }
 
   const inputClass =
-    'w-full rounded-xl border border-border-subtle bg-bg-base px-4 py-3 text-base text-text-heading placeholder:text-text-muted transition-colors focus:border-brand-primary/50 focus:bg-white focus:outline-none focus:ring-4 focus:ring-brand-primary/10';
+    'w-full rounded-xl border bg-bg-base px-4 py-3 text-base text-text-heading placeholder:text-text-muted transition-colors focus:border-brand-primary focus:bg-white focus:outline-none focus:ring-2 focus:ring-brand-primary';
 
   return (
     <section id="contact" className="relative py-16 sm:py-24 lg:py-32">
@@ -104,7 +104,7 @@ export function FinalCTA() {
       </div>
 
       <div className="mx-auto grid max-w-6xl items-start gap-8 px-4 sm:gap-12 sm:px-6 lg:grid-cols-[0.9fr_1.1fr] lg:gap-16 lg:px-8">
-        <motion.div
+        <m.div
           initial={{ opacity: 0, y: 30 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, margin: '-80px' }}
@@ -148,9 +148,9 @@ export function FinalCTA() {
               {CONTACT.email}
             </a>
           </div>
-        </motion.div>
+        </m.div>
 
-        <motion.div
+        <m.div
           initial={{ opacity: 0, y: 30 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, margin: '-80px' }}
@@ -159,14 +159,14 @@ export function FinalCTA() {
         >
           <AnimatePresence mode="wait">
             {emailOpened ? (
-              <motion.div
+              <m.div
                 key="success"
                 initial={{ opacity: 0, scale: 0.95 }}
                 animate={{ opacity: 1, scale: 1 }}
                 transition={{ duration: 0.5, ease: EASE }}
                 className="flex flex-col items-center py-12 text-center"
               >
-                <motion.div
+                <m.div
                   initial={{ scale: 0, rotate: -180 }}
                   animate={{ scale: 1, rotate: 0 }}
                   transition={{ duration: 0.6, ease: EASE, delay: 0.1 }}
@@ -174,7 +174,7 @@ export function FinalCTA() {
                   <span className="flex h-16 w-16 items-center justify-center rounded-full bg-indigo-50 text-brand-primary ring-1 ring-indigo-100">
                     <Mail size={28} />
                   </span>
-                </motion.div>
+                </m.div>
                 <h3
                   ref={focusOnMount}
                   tabIndex={-1}
@@ -210,9 +210,9 @@ export function FinalCTA() {
                 >
                   Back to the form
                 </button>
-              </motion.div>
+              </m.div>
             ) : (
-              <motion.form
+              <m.form
                 key="form"
                 ref={formRef}
                 onSubmit={handleSubmit}
@@ -237,7 +237,7 @@ export function FinalCTA() {
                     aria-invalid={!!errors.name}
                     aria-describedby={errors.name ? 'name-error' : undefined}
                     placeholder="Your name"
-                    className={`${inputClass} ${errors.name ? 'border-rose-300' : ''}`}
+                    className={`${inputClass} ${errors.name ? 'border-rose-600' : 'border-border-subtle'}`}
                   />
                   {errors.name && <p id="name-error" className="mt-1.5 text-sm text-rose-600">{errors.name}</p>}
                 </div>
@@ -259,7 +259,7 @@ export function FinalCTA() {
                     aria-invalid={!!errors.email}
                     aria-describedby={errors.email ? 'email-error' : undefined}
                     placeholder="you@company.com"
-                    className={`${inputClass} ${errors.email ? 'border-rose-300' : ''}`}
+                    className={`${inputClass} ${errors.email ? 'border-rose-600' : 'border-border-subtle'}`}
                   />
                   {errors.email && <p id="email-error" className="mt-1.5 text-sm text-rose-600">{errors.email}</p>}
                 </div>
@@ -275,7 +275,7 @@ export function FinalCTA() {
                     onChange={(e) => handleChange('projectType', e.target.value)}
                     aria-invalid={!!errors.projectType}
                     aria-describedby={errors.projectType ? 'projectType-error' : undefined}
-                    className={`${inputClass} ${errors.projectType ? 'border-rose-300' : ''} ${
+                    className={`${inputClass} ${errors.projectType ? 'border-rose-600' : 'border-border-subtle'} ${
                       !formData.projectType ? 'text-text-muted' : ''
                     }`}
                   >
@@ -307,7 +307,7 @@ export function FinalCTA() {
                     aria-describedby={errors.message ? 'message-error' : undefined}
                     maxLength={1500}
                     placeholder="What are you building, for whom, and by when?"
-                    className={`${inputClass} resize-none ${errors.message ? 'border-rose-300' : ''}`}
+                    className={`${inputClass} resize-none ${errors.message ? 'border-rose-600' : 'border-border-subtle'}`}
                   />
                   {errors.message && <p id="message-error" className="mt-1.5 text-sm text-rose-600">{errors.message}</p>}
                 </div>
@@ -315,7 +315,7 @@ export function FinalCTA() {
                 {/* Submit */}
                 <button
                   type="submit"
-                  className="flex w-full items-center justify-center gap-2 rounded-full bg-text-heading px-6 py-3.5 font-display text-base font-medium text-white shadow-lifted transition-colors duration-300 hover:bg-brand-primary"
+                  className="flex w-full items-center justify-center gap-2 rounded-full bg-text-heading px-4 py-3.5 font-display text-base max-[359px]:text-sm font-medium text-white shadow-lifted transition-colors duration-300 hover:bg-brand-primary"
                 >
                   Continue in your email app
                   <ArrowRight size={18} />
@@ -323,10 +323,10 @@ export function FinalCTA() {
                 <p className="text-center text-sm text-text-muted">
                   This opens an email to {CONTACT.email} with your details filled in.
                 </p>
-              </motion.form>
+              </m.form>
             )}
           </AnimatePresence>
-        </motion.div>
+        </m.div>
       </div>
     </section>
   );

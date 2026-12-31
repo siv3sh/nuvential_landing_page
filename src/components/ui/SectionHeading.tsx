@@ -1,4 +1,4 @@
-import { motion } from 'framer-motion';
+import { m } from 'framer-motion';
 import { AccentText } from '@/components/ui/AccentText';
 
 const EASE = [0.22, 1, 0.36, 1] as const;
@@ -19,7 +19,7 @@ export function SectionHeading({
   return (
     <div className={`max-w-2xl ${center ? 'mx-auto text-center' : ''}`}>
       {badge && (
-        <motion.span
+        <m.span
           initial={{ opacity: 0, y: 12 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
@@ -28,9 +28,9 @@ export function SectionHeading({
         >
           <span className="h-1.5 w-1.5 rounded-full bg-gradient-to-r from-brand-primary to-brand-secondary" />
           {badge}
-        </motion.span>
+        </m.span>
       )}
-      <motion.h2
+      <m.h2
         initial={{ opacity: 0, y: 20 }}
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true }}
@@ -38,9 +38,9 @@ export function SectionHeading({
         className="mt-5 text-2xl-display font-semibold text-text-heading text-balance"
       >
         <AccentText text={heading} accentClassName="gradient-text" />
-      </motion.h2>
+      </m.h2>
       {subheading && (
-        <motion.p
+        <m.p
           initial={{ opacity: 0, y: 16 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
@@ -48,7 +48,7 @@ export function SectionHeading({
           className="mt-4 text-lg text-text-body text-balance"
         >
           {subheading}
-        </motion.p>
+        </m.p>
       )}
     </div>
   );

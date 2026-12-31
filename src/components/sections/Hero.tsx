@@ -1,37 +1,9 @@
 import { type CSSProperties, type ReactNode } from 'react';
-import { motion, type Variants } from 'framer-motion';
 import { ArrowRight, ArrowUpRight, MessageSquareText, Phone } from 'lucide-react';
 import { HERO, LIVE_PROJECTS } from '@/data/content';
 import { MagneticButton } from '@/components/ui/MagneticButton';
 import { Hero3DWrapper } from '@/components/three/Hero3DWrapper';
 import { PRODUCT_THEME } from '@/components/ui/productTheme';
-
-const EASE = [0.22, 1, 0.36, 1] as const;
-
-const container: Variants = {
-  hidden: {},
-  visible: {
-    transition: { staggerChildren: 0.08, delayChildren: 0.05 },
-  },
-};
-
-const word: Variants = {
-  hidden: { y: '100%', opacity: 0 },
-  visible: {
-    y: 0,
-    opacity: 1,
-    transition: { duration: 0.6, ease: EASE },
-  },
-};
-
-const fadeUp: Variants = {
-  hidden: { y: 16, opacity: 0 },
-  visible: {
-    y: 0,
-    opacity: 1,
-    transition: { duration: 0.5, ease: EASE },
-  },
-};
 
 function FloatingCard({
   children,
@@ -47,11 +19,9 @@ function FloatingCard({
   drift?: number;
 }) {
   return (
-    <motion.div
-      initial={{ opacity: 0, y: 16 }}
-      animate={{ opacity: 1, y: 0 }}
-      transition={{ duration: 0.6, ease: EASE, delay }}
-      className={`absolute z-10 ${className}`}
+    <div
+      style={{ animationDelay: `${delay}s` }}
+      className={`absolute z-10 animate-enter-fade-up ${className}`}
     >
       <div className={`max-sm:scale-[0.82] ${originClassName}`}>
         <div
@@ -61,7 +31,7 @@ function FloatingCard({
           {children}
         </div>
       </div>
-    </motion.div>
+    </div>
   );
 }
 
@@ -78,11 +48,7 @@ export function Hero() {
 
       <div className="mx-auto grid w-full max-w-7xl grid-cols-1 items-center gap-6 px-5 sm:gap-10 sm:px-6 lg:grid-cols-[1.05fr_1fr] lg:gap-6 lg:px-8">
         <div className="min-w-0">
-          <motion.div
-            initial={{ opacity: 0, y: 16 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, ease: EASE }}
-            className="inline-flex items-center gap-2.5 rounded-full border border-border-subtle bg-white py-1.5 pl-2 pr-4 shadow-soft"
+          <div className="animate-enter-fade-up inline-flex items-center gap-2.5 rounded-full border border-border-subtle bg-white py-1.5 pl-2 pr-4 shadow-soft"
           >
             <span className="flex items-center gap-1.5 rounded-full bg-emerald-50 px-2.5 py-0.5 text-xs font-semibold text-emerald-700">
               <span className="relative flex h-1.5 w-1.5">
@@ -94,45 +60,31 @@ export function Hero() {
             <span className="font-display text-sm font-medium text-text-heading">
               {HERO.badge}
             </span>
-          </motion.div>
+          </div>
 
-          <motion.h1
-            variants={container}
-            initial="hidden"
-            animate="visible"
-            className="mt-7 text-hero font-semibold text-text-heading"
-          >
+          <h1 className="mt-7 text-hero font-semibold text-text-heading">
             {HERO.headline.map((line, lineIdx) => (
               <span key={lineIdx} className="block overflow-hidden pb-2 pr-2">
-                <motion.span variants={word} className="inline-block">
+                <span
+                  style={{ animationDelay: `${0.05 + lineIdx * 0.08}s` }}
+                  className="inline-block animate-enter-line"
+                >
                   {lineIdx === HERO.headline.length - 1 ? (
                     <span className="accent-serif gradient-text">{line}</span>
                   ) : (
                     line
                   )}
-                </motion.span>
+                </span>
                 {lineIdx < HERO.headline.length - 1 && ' '}
               </span>
             ))}
-          </motion.h1>
+          </h1>
 
-          <motion.p
-            variants={fadeUp}
-            initial="hidden"
-            animate="visible"
-            transition={{ delay: 0.25 }}
-            className="mt-6 max-w-xl text-lg leading-relaxed text-text-body text-balance"
-          >
+          <p className="mt-6 max-w-xl animate-enter-rise text-lg leading-relaxed text-text-body text-balance">
             {HERO.subheadline}
-          </motion.p>
+          </p>
 
-          <motion.div
-            variants={fadeUp}
-            initial="hidden"
-            animate="visible"
-            transition={{ delay: 0.35 }}
-            className="mt-8 flex flex-col gap-3 sm:mt-9 sm:flex-row sm:items-center"
-          >
+          <div className="mt-8 flex animate-enter-fade-up flex-col gap-3 [animation-delay:0.1s] sm:mt-9 sm:flex-row sm:items-center">
             <MagneticButton href="#contact" className="w-full sm:w-auto">
               {HERO.primaryCta}
               <ArrowRight size={18} />
@@ -140,15 +92,9 @@ export function Hero() {
             <MagneticButton href="#work" variant="ghost" className="w-full sm:w-auto">
               {HERO.secondaryCta}
             </MagneticButton>
-          </motion.div>
+          </div>
 
-          <motion.div
-            variants={fadeUp}
-            initial="hidden"
-            animate="visible"
-            transition={{ delay: 0.45 }}
-            className="mt-8 sm:mt-10"
-          >
+          <div className="mt-8 animate-enter-fade-up [animation-delay:0.2s] sm:mt-10">
             <p className="text-xs font-semibold uppercase tracking-[0.14em] text-text-muted">
               {HERO.liveLabel}
             </p>
@@ -177,15 +123,10 @@ export function Hero() {
                 );
               })}
             </div>
-          </motion.div>
+          </div>
         </div>
 
-        <motion.div
-          initial={{ opacity: 0, scale: 0.96 }}
-          animate={{ opacity: 1, scale: 1 }}
-          transition={{ duration: 0.7, ease: EASE, delay: 0.15 }}
-          className="relative mx-auto h-[420px] w-full max-w-md sm:h-[460px] sm:max-w-xl lg:h-[560px] lg:max-w-none"
-        >
+        <div className="relative mx-auto h-[420px] w-full max-w-md sm:h-[460px] sm:max-w-xl lg:h-[560px] lg:max-w-none animate-enter-scale [animation-delay:0.15s]">
           <div
             className="absolute inset-[12%] -z-10 rounded-full opacity-70 blur-3xl"
             style={{
@@ -257,25 +198,18 @@ export function Hero() {
               </div>
             </div>
           </FloatingCard>
-        </motion.div>
+        </div>
       </div>
 
-      <motion.a
+      <a
         href="#work"
         aria-label="Scroll to work"
-        initial={{ opacity: 0 }}
-        animate={{ opacity: 1 }}
-        transition={{ delay: 1 }}
-        className="absolute bottom-8 left-1/2 hidden -translate-x-1/2 lg:block"
+        className="animate-enter-fade [animation-delay:1s] absolute bottom-8 left-1/2 hidden -translate-x-1/2 lg:block"
       >
         <div className="flex h-10 w-6 justify-center rounded-full border-2 border-text-heading/15 p-1">
-          <motion.div
-            animate={{ y: [0, 12, 0] }}
-            transition={{ duration: 1.8, repeat: Infinity, ease: 'easeInOut' }}
-            className="h-2 w-1 rounded-full bg-brand-primary"
-          />
+          <div className="h-2 w-1 animate-scroll-cue rounded-full bg-brand-primary" />
         </div>
-      </motion.a>
+      </a>
     </section>
   );
 }

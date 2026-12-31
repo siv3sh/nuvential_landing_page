@@ -77,7 +77,6 @@ export function Hero3DWrapper({ className = '' }: Hero3DWrapperProps) {
 
     const reducedQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
     const compactQuery = window.matchMedia('(max-width: 768px)');
-    let cancelIdle: (() => void) | undefined;
 
     const update = () => {
       setIsCompact(compactQuery.matches);
@@ -85,16 +84,12 @@ export function Hero3DWrapper({ className = '' }: Hero3DWrapperProps) {
     };
 
     update();
-    if (compactQuery.matches) {
-      cancelIdle = whenIdleAfterLoad(() => setShouldRender3D(true));
-    } else {
-      setShouldRender3D(true);
-    }
+    const cancelIdle = whenIdleAfterLoad(() => setShouldRender3D(true));
 
     reducedQuery.addEventListener('change', update);
     compactQuery.addEventListener('change', update);
     return () => {
-      cancelIdle?.();
+      cancelIdle();
       reducedQuery.removeEventListener('change', update);
       compactQuery.removeEventListener('change', update);
     };

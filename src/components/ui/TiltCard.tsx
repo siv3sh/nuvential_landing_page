@@ -1,5 +1,5 @@
 import { useRef, useState, type ReactNode, type MouseEvent } from 'react';
-import { motion } from 'framer-motion';
+import { m } from 'framer-motion';
 import { useCanHover } from '@/hooks/useCanHover';
 
 interface TiltCardProps {
@@ -40,7 +40,7 @@ export function TiltCard({
   };
 
   return (
-    <motion.div
+    <m.div
       ref={ref}
       onMouseMove={handleMouseMove}
       onMouseLeave={handleMouseLeave}
@@ -59,6 +59,6 @@ export function TiltCard({
           }}
         />
       )}
-    </motion.div>
+    </m.div>
   );
 }
