@@ -25,26 +25,25 @@ const EMPTY_FORM: FormData = { name: '', email: '', projectType: '', message: ''
 
 const SEND_TIMEOUT_MS = 15000;
 
-/** Sends the enquiry through FormSubmit, which forwards it to CONTACT.email. Throws unless it was accepted. */
-async function sendEnquiry(data: FormData, honeypot: string) {
-  const res = await fetch(`https://formsubmit.co/ajax/${CONTACT.email}`, {
+/** Sends the enquiry through Web3Forms, which emails it to CONTACT.email. Throws unless it was accepted. */
+async function sendEnquiry(data: FormData, isBot: boolean) {
+  const res = await fetch('https://api.web3forms.com/submit', {
     method: 'POST',
     signal: AbortSignal.timeout(SEND_TIMEOUT_MS),
     headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
     body: JSON.stringify({
+      access_key: CONTACT.web3formsKey,
+      from_name: 'Nuential website',
       name: data.name.trim(),
       email: data.email.trim(),
-      'project type': data.projectType,
+      project_type: data.projectType,
       message: data.message.trim(),
-      _subject: `Project enquiry: ${data.projectType}`,
-      _template: 'table',
-      _captcha: 'false',
-      _honey: honeypot,
+      subject: `Project enquiry: ${data.projectType}`,
+      ...(isBot && { botcheck: true }),
     }),
   });
-  // FormSubmit can answer 200 with success "false", for example before the address is confirmed.
   const result = await res.json();
-  if (!res.ok || String(result.success) !== 'true') throw new Error('Not accepted');
+  if (!res.ok || result.success !== true) throw new Error('Not accepted');
 }
 
 /** The same enquiry as a ready-to-send email, offered when sending fails. */
@@ -85,7 +84,7 @@ export function FinalCTA() {
     if (status === 'sending' || !validate()) return;
     setStatus('sending');
     try {
-      await sendEnquiry(formData, honeypotRef.current?.value ?? '');
+      await sendEnquiry(formData, honeypotRef.current?.checked ?? false);
       setStatus('sent');
     } catch {
       setStatus('failed');
@@ -308,8 +307,8 @@ export function FinalCTA() {
                   {errors.message && <p id="message-error" className="mt-1.5 text-sm text-rose-600">{errors.message}</p>}
                 </div>
 
-                {/* Hidden from people; bots that fill it in are ignored by FormSubmit */}
-                <input ref={honeypotRef} type="text" name="_honey" tabIndex={-1} autoComplete="off" className="hidden" aria-hidden="true" />
+                {/* Hidden from people; Web3Forms ignores bots that tick it */}
+                <input ref={honeypotRef} type="checkbox" name="botcheck" tabIndex={-1} autoComplete="off" className="hidden" aria-hidden="true" />
 
                 {status === 'failed' && (
                   <p role="alert" className="text-sm text-rose-600">
@@ -331,7 +330,7 @@ export function FinalCTA() {
                   <ArrowRight size={18} />
                 </button>
                 <p className="text-center text-sm text-text-muted">
-                  Sent to {CONTACT.email} through FormSubmit.
+                  Sent to {CONTACT.email} through Web3Forms.
                 </p>
               </m.form>
             )}
