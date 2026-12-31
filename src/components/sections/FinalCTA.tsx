@@ -1,6 +1,6 @@
 import { useCallback, useRef, useState, type FormEvent } from 'react';
 import { m, AnimatePresence } from 'framer-motion';
-import { Mail, MessageCircle, ArrowRight, Copy, Check } from 'lucide-react';
+import { Mail, MessageCircle, ArrowRight, Check } from 'lucide-react';
 import { CONTACT } from '@/data/content';
 
 const EASE = [0.22, 1, 0.36, 1] as const;
@@ -21,31 +21,44 @@ interface FormErrors {
 
 const FIELDS = ['name', 'email', 'projectType', 'message'] as const;
 
-function buildEmail(data: FormData) {
-  const subject = `Project enquiry: ${data.projectType}`;
-  const body = [
-    data.message.trim(),
-    '',
-    `Name: ${data.name.trim()}`,
-    `Email: ${data.email.trim()}`,
-    `Project type: ${data.projectType}`,
-  ].join('\r\n');
-  const href = `mailto:${CONTACT.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
-  return { subject, body, href };
+const EMPTY_FORM: FormData = { name: '', email: '', projectType: '', message: '' };
+
+const SEND_TIMEOUT_MS = 15000;
+
+/** Sends the enquiry through FormSubmit, which forwards it to CONTACT.email. Throws unless it was accepted. */
+async function sendEnquiry(data: FormData, honeypot: string) {
+  const res = await fetch(`https://formsubmit.co/ajax/${CONTACT.email}`, {
+    method: 'POST',
+    signal: AbortSignal.timeout(SEND_TIMEOUT_MS),
+    headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+    body: JSON.stringify({
+      name: data.name.trim(),
+      email: data.email.trim(),
+      'project type': data.projectType,
+      message: data.message.trim(),
+      _subject: `Project enquiry: ${data.projectType}`,
+      _template: 'table',
+      _captcha: 'false',
+      _honey: honeypot,
+    }),
+  });
+  // FormSubmit can answer 200 with success "false", for example before the address is confirmed.
+  const result = await res.json();
+  if (!res.ok || String(result.success) !== 'true') throw new Error('Not accepted');
+}
+
+/** The same enquiry as a ready-to-send email, offered when sending fails. */
+function mailtoHref(data: FormData) {
+  const body = `${data.message.trim()}\r\n\r\nName: ${data.name.trim()}\r\nEmail: ${data.email.trim()}`;
+  return `mailto:${CONTACT.email}?subject=${encodeURIComponent(`Project enquiry: ${data.projectType}`)}&body=${encodeURIComponent(body)}`;
 }
 
 export function FinalCTA() {
-  const [formData, setFormData] = useState<FormData>({
-    name: '',
-    email: '',
-    projectType: '',
-    message: '',
-  });
+  const [formData, setFormData] = useState<FormData>(EMPTY_FORM);
   const [errors, setErrors] = useState<FormErrors>({});
-  const [emailOpened, setEmailOpened] = useState(false);
-  const [copied, setCopied] = useState(false);
+  const [status, setStatus] = useState<'idle' | 'sending' | 'sent' | 'failed'>('idle');
   const formRef = useRef<HTMLFormElement>(null);
-  const email = buildEmail(formData);
+  const honeypotRef = useRef<HTMLInputElement>(null);
   // Stable, so it runs once when the heading appears and not on every render.
   const focusOnMount = useCallback((el: HTMLElement | null) => el?.focus({ preventScroll: true }), []);
 
@@ -67,21 +80,21 @@ export function FinalCTA() {
     return !firstInvalid;
   }
 
-  function handleSubmit(e: FormEvent) {
+  async function handleSubmit(e: FormEvent) {
     e.preventDefault();
-    if (!validate()) return;
-    window.location.href = email.href;
-    setCopied(false);
-    setEmailOpened(true);
+    if (status === 'sending' || !validate()) return;
+    setStatus('sending');
+    try {
+      await sendEnquiry(formData, honeypotRef.current?.value ?? '');
+      setStatus('sent');
+    } catch {
+      setStatus('failed');
+    }
   }
 
-  async function copyMessage() {
-    try {
-      await navigator.clipboard.writeText(`To: ${CONTACT.email}\nSubject: ${email.subject}\n\n${email.body}`);
-      setCopied(true);
-    } catch {
-      setCopied(false);
-    }
+  function startAgain() {
+    setFormData(EMPTY_FORM);
+    setStatus('idle');
   }
 
   function handleChange(field: keyof FormData, value: string) {
@@ -158,7 +171,7 @@ export function FinalCTA() {
           className="rounded-3xl border border-border-subtle bg-white p-5 shadow-lifted sm:rounded-4xl sm:p-7 lg:p-10"
         >
           <AnimatePresence mode="wait">
-            {emailOpened ? (
+            {status === 'sent' ? (
               <m.div
                 key="success"
                 initial={{ opacity: 0, scale: 0.95 }}
@@ -172,7 +185,7 @@ export function FinalCTA() {
                   transition={{ duration: 0.6, ease: EASE, delay: 0.1 }}
                 >
                   <span className="flex h-16 w-16 items-center justify-center rounded-full bg-indigo-50 text-brand-primary ring-1 ring-indigo-100">
-                    <Mail size={28} />
+                    <Check size={28} />
                   </span>
                 </m.div>
                 <h3
@@ -180,35 +193,18 @@ export function FinalCTA() {
                   tabIndex={-1}
                   className="mt-6 text-2xl font-bold text-text-heading focus:outline-none"
                 >
-                  Now press Send in your email app
+                  Message sent
                 </h3>
                 <p className="mt-3 max-w-sm text-base text-text-body">
-                  Your message is written and addressed to {CONTACT.email}. It reaches us once you
-                  send it from there.
+                  Thanks, {formData.name.trim()}. We usually reply within two working days, to{' '}
+                  <span className="break-words">{formData.email.trim()}</span>.
                 </p>
-                <p className="mt-6 text-sm text-text-body">Email app didn’t open?</p>
-                <div className="mt-3 flex flex-wrap justify-center gap-2">
-                  <button
-                    type="button"
-                    onClick={copyMessage}
-                    className="inline-flex items-center gap-2 rounded-full border border-border-strong bg-white px-5 py-3 text-sm font-medium text-text-heading shadow-soft transition-colors hover:border-text-heading/30"
-                  >
-                    {copied ? <Check size={16} /> : <Copy size={16} />}
-                    <span aria-live="polite">{copied ? 'Message copied' : 'Copy the message'}</span>
-                  </button>
-                  <a
-                    href={email.href}
-                    className="inline-flex items-center gap-2 rounded-full border border-border-strong bg-white px-5 py-3 text-sm font-medium text-text-heading shadow-soft transition-colors hover:border-text-heading/30"
-                  >
-                    Try again
-                  </a>
-                </div>
                 <button
                   type="button"
-                  onClick={() => setEmailOpened(false)}
+                  onClick={startAgain}
                   className="mt-5 py-2 text-sm font-medium text-brand-primary hover:text-text-heading"
                 >
-                  Back to the form
+                  Send another message
                 </button>
               </m.div>
             ) : (
@@ -312,16 +308,30 @@ export function FinalCTA() {
                   {errors.message && <p id="message-error" className="mt-1.5 text-sm text-rose-600">{errors.message}</p>}
                 </div>
 
+                {/* Hidden from people; bots that fill it in are ignored by FormSubmit */}
+                <input ref={honeypotRef} type="text" name="_honey" tabIndex={-1} autoComplete="off" className="hidden" aria-hidden="true" />
+
+                {status === 'failed' && (
+                  <p role="alert" className="text-sm text-rose-600">
+                    We couldn’t confirm your message was sent. Try again, or{' '}
+                    <a href={mailtoHref(formData)} className="font-medium underline underline-offset-2">
+                      email it to {CONTACT.email}
+                    </a>
+                    .
+                  </p>
+                )}
+
                 {/* Submit */}
                 <button
                   type="submit"
-                  className="flex w-full items-center justify-center gap-2 rounded-full bg-text-heading px-4 py-3.5 font-display text-base max-[359px]:text-sm font-medium text-white shadow-lifted transition-colors duration-300 hover:bg-brand-primary"
+                  aria-disabled={status === 'sending'}
+                  className="flex w-full items-center justify-center gap-2 rounded-full bg-text-heading px-4 py-3.5 font-display text-base max-[359px]:text-sm font-medium text-white shadow-lifted transition-colors duration-300 hover:bg-brand-primary aria-disabled:cursor-wait aria-disabled:opacity-70"
                 >
-                  Continue in your email app
+                  {status === 'sending' ? 'Sending…' : 'Send message'}
                   <ArrowRight size={18} />
                 </button>
                 <p className="text-center text-sm text-text-muted">
-                  This opens an email to {CONTACT.email} with your details filled in.
+                  Sent to {CONTACT.email} through FormSubmit.
                 </p>
               </m.form>
             )}
