@@ -93,7 +93,7 @@ export function Footer() {
           <p className="text-sm text-text-muted">
             Founded by{' '}
             <a
-              href="https://www.sivesh-pb.com"
+              href="https://sivesh-pb.com"
               target="_blank"
               rel="noreferrer"
               className="inline-block py-0.5 text-text-body transition-colors hover:text-text-heading"
