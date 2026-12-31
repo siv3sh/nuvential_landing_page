@@ -291,7 +291,7 @@ export const CONTACT = {
   description: 'Tell us about your project. We usually reply within two working days.',
   email: 'hello@nuential.com',
   /** From web3forms.com, created for the email above. Web3Forms keys are meant to be public. */
-  web3formsKey: '',
+  web3formsKey: 'b105c957-e369-4cdd-b188-f92441bd7b0d',
   /** WhatsApp only (+91 94007 12298), shared by every Nuential product. */
   whatsappUrl: `https://wa.me/919400712298?text=${encodeURIComponent('Hi Nuential, I have a question')}`,
   nextSteps: [
