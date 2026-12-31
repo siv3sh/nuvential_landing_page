@@ -162,12 +162,9 @@ export function Hero() {
                 <p className="font-display text-sm font-semibold text-text-heading">Aarav Sharma</p>
                 <p className="text-[11px] text-text-muted">Referral · Mumbai</p>
               </div>
-              <div className="ml-2 text-right">
-                <p className="font-display text-lg font-bold leading-none text-text-heading">96</p>
-                <span className="mt-1 inline-block rounded-full bg-emerald-50 px-2 py-0.5 text-[10px] font-semibold text-emerald-700">
-                  High
-                </span>
-              </div>
+              <span className="ml-2 whitespace-nowrap rounded-full bg-emerald-50 px-2 py-0.5 text-[10px] font-semibold text-emerald-700">
+                Wants it soon
+              </span>
             </div>
             <div className="mt-2.5 hidden items-center gap-1.5 sm:flex">
               <span className="flex items-center gap-1 rounded-full bg-emerald-50 px-2 py-1 text-[10px] font-medium text-emerald-700">
