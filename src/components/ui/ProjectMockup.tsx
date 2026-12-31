@@ -85,7 +85,7 @@ function TallyMockup() {
         <div className="grid grid-cols-3 gap-2.5">
           {[
             { label: 'Income', value: '₹85,000', tone: 'text-emerald-700' },
-            { label: 'Spent', value: '₹21,068', tone: 'text-rose-600' },
+            { label: 'Spent', value: '₹21,068', tone: 'text-rose-700' },
             { label: 'Net', value: '₹63,932', tone: 'text-text-heading' },
           ].map((card) => (
             <div key={card.label} className="rounded-xl border border-border-subtle bg-bg-base p-2.5">

@@ -1,5 +1,5 @@
 import { useRef, useState, type ReactNode, type MouseEvent } from 'react';
-import { motion } from 'framer-motion';
+import { m } from 'framer-motion';
 import { useCanHover } from '@/hooks/useCanHover';
 
 interface MagneticButtonProps {
@@ -44,7 +44,7 @@ export function MagneticButton({
 
   if (href) {
     return (
-      <motion.a
+      <m.a
         ref={ref as React.RefObject<HTMLAnchorElement>}
         href={href}
         onMouseMove={handleMouseMove}
@@ -54,12 +54,12 @@ export function MagneticButton({
         className={`${baseClass} ${variantClass} ${className}`}
       >
         {children}
-      </motion.a>
+      </m.a>
     );
   }
 
   return (
-    <motion.button
+    <m.button
       ref={ref as React.RefObject<HTMLButtonElement>}
       onClick={onClick}
       onMouseMove={handleMouseMove}
@@ -69,6 +69,6 @@ export function MagneticButton({
       className={`${baseClass} ${variantClass} ${className}`}
     >
       {children}
-    </motion.button>
+    </m.button>
   );
 }

@@ -1,4 +1,4 @@
-import { motion, type Variants } from 'framer-motion';
+import { m, type Variants } from 'framer-motion';
 import { SERVICES, SECTIONS, type ServiceItem } from '@/data/content';
 import { SectionHeading } from '@/components/ui/SectionHeading';
 import { TiltCard } from '@/components/ui/TiltCard';
@@ -47,7 +47,7 @@ function ServiceCard({ service, index }: { service: ServiceItem; index: number }
   const Icon = service.icon;
 
   return (
-    <motion.div
+    <m.div
       custom={index}
       variants={cardVariants}
       initial="hidden"
@@ -79,7 +79,7 @@ function ServiceCard({ service, index }: { service: ServiceItem; index: number }
           </div>
         </div>
       </TiltCard>
-    </motion.div>
+    </m.div>
   );
 }
 

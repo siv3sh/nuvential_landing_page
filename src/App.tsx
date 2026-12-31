@@ -1,4 +1,4 @@
-import { MotionConfig } from 'framer-motion';
+import { LazyMotion, MotionConfig, domAnimation } from 'framer-motion';
 import { useLenis } from '@/hooks/useLenis';
 import { GradientMesh } from '@/components/ui/GradientMesh';
 import { Navbar } from '@/components/sections/Navbar';
@@ -15,7 +15,8 @@ function App() {
   useLenis();
 
   return (
-    <MotionConfig reducedMotion="user">
+    <LazyMotion features={domAnimation} strict>
+      <MotionConfig reducedMotion="user">
       <div className="relative min-h-screen bg-bg-base">
         <a
           href="#main"
@@ -36,7 +37,8 @@ function App() {
         </main>
         <Footer />
       </div>
-    </MotionConfig>
+      </MotionConfig>
+    </LazyMotion>
   );
 }
 

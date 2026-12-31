@@ -1,5 +1,5 @@
 import { useRef } from 'react';
-import { motion, useReducedMotion, useScroll, useSpring } from 'framer-motion';
+import { m, useReducedMotion, useScroll, useSpring } from 'framer-motion';
 import { PROCESS_STEPS, SECTIONS } from '@/data/content';
 import { SectionHeading } from '@/components/ui/SectionHeading';
 
@@ -36,7 +36,7 @@ export function Process() {
             className="absolute left-2.5 top-0 h-full w-0.5 bg-border-subtle sm:left-6 lg:left-1/2"
             aria-hidden="true"
           >
-            <motion.div
+            <m.div
               className="h-full w-full origin-top"
               style={{
                 scaleY: prefersReduced ? 1 : lineScale,
@@ -58,7 +58,7 @@ export function Process() {
                   }`}
                 >
                   {/* Card */}
-                  <motion.div
+                  <m.div
                     initial={{ opacity: 0, x: isLeft ? -30 : 30 }}
                     whileInView={{ opacity: 1, x: 0 }}
                     viewport={{ once: true, margin: '-80px' }}
@@ -89,11 +89,11 @@ export function Process() {
                         {step.description}
                       </p>
                     </div>
-                  </motion.div>
+                  </m.div>
 
                   {/* Node */}
                   <div className="absolute left-2.5 top-6 z-10 -translate-x-[9px] sm:left-6 lg:left-1/2 lg:top-1/2 lg:-translate-x-1/2 lg:-translate-y-1/2">
-                    <motion.div
+                    <m.div
                       initial={{ scale: 0, opacity: 0 }}
                       whileInView={{ scale: 1, opacity: 1 }}
                       viewport={{ once: true }}
@@ -101,7 +101,7 @@ export function Process() {
                       className="flex h-5 w-5 items-center justify-center rounded-full border-2 border-brand-primary bg-white shadow-soft"
                     >
                       <div className="h-2 w-2 rounded-full bg-brand-primary" />
-                    </motion.div>
+                    </m.div>
                   </div>
 
                   {/* Spacer for the other half */}

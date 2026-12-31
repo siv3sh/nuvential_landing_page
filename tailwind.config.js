@@ -58,8 +58,36 @@ export default {
         'spin-slow': 'spin 20s linear infinite',
         'pulse-glow': 'pulse-glow 4s ease-in-out infinite',
         'float': 'float 6s ease-in-out infinite',
+        // Entrances in the first screen are CSS, so they start before the JavaScript arrives.
+        'enter-line': 'enter-line 0.6s cubic-bezier(0.22, 1, 0.36, 1) both',
+        'enter-rise': 'enter-rise 0.5s cubic-bezier(0.22, 1, 0.36, 1) both',
+        'enter-fade-up': 'enter-fade-up 0.6s cubic-bezier(0.22, 1, 0.36, 1) both',
+        'enter-scale': 'enter-scale 0.7s cubic-bezier(0.22, 1, 0.36, 1) both',
+        'enter-drop': 'enter-drop 0.6s cubic-bezier(0.22, 1, 0.36, 1) both',
+        'enter-fade': 'enter-fade 0.6s ease-out both',
+        'scroll-cue': 'scroll-cue 1.8s ease-in-out infinite',
       },
       keyframes: {
+        'enter-line': { from: { transform: 'translateY(100%)' }, to: { transform: 'none' } },
+        // Moves without fading: text at opacity 0 would delay the largest paint.
+        'enter-rise': { from: { transform: 'translateY(16px)' }, to: { transform: 'none' } },
+        'enter-fade-up': {
+          from: { opacity: '0', transform: 'translateY(16px)' },
+          to: { opacity: '1', transform: 'none' },
+        },
+        'enter-scale': {
+          from: { opacity: '0', transform: 'scale(0.96)' },
+          to: { opacity: '1', transform: 'none' },
+        },
+        'enter-drop': {
+          from: { opacity: '0', transform: 'translateY(-100px)' },
+          to: { opacity: '1', transform: 'none' },
+        },
+        'enter-fade': { from: { opacity: '0' }, to: { opacity: '1' } },
+        'scroll-cue': {
+          '0%, 100%': { transform: 'translateY(0)' },
+          '50%': { transform: 'translateY(12px)' },
+        },
         float: {
           '0%, 100%': { transform: 'translate3d(0, 0, 0)' },
           '50%': { transform: 'translate3d(0, calc(var(--drift, 10px) * -1), 0)' },

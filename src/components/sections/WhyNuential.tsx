@@ -1,4 +1,4 @@
-import { motion } from 'framer-motion';
+import { m } from 'framer-motion';
 import { WHY_CARDS, WHY_SECTION, COUNTERS } from '@/data/content';
 import { SectionHeading } from '@/components/ui/SectionHeading';
 import { Counter } from '@/components/ui/Counter';
@@ -25,7 +25,7 @@ export function WhyNuential() {
           {WHY_CARDS.map((card, i) => {
             const Icon = card.icon;
             return (
-              <motion.div
+              <m.div
                 key={card.title}
                 initial={{ opacity: 0, y: 30 }}
                 whileInView={{ opacity: 1, y: 0 }}
@@ -42,12 +42,12 @@ export function WhyNuential() {
                   <h3 className="text-base font-semibold text-text-heading sm:text-lg">{card.title}</h3>
                   <p className="mt-1 text-sm leading-relaxed text-text-body sm:mt-2">{card.description}</p>
                 </div>
-              </motion.div>
+              </m.div>
             );
           })}
         </div>
 
-        <motion.div
+        <m.div
           initial={{ opacity: 0, y: 30 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, margin: '-60px' }}
@@ -74,7 +74,7 @@ export function WhyNuential() {
               </div>
             ))}
           </div>
-        </motion.div>
+        </m.div>
       </div>
     </section>
   );

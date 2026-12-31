@@ -1,4 +1,4 @@
-import { motion } from 'framer-motion';
+import { m } from 'framer-motion';
 import { ArrowRight, ArrowUpRight, Check } from 'lucide-react';
 import { PROJECTS, SECTIONS, type ProjectItem } from '@/data/content';
 import { SectionHeading } from '@/components/ui/SectionHeading';
@@ -13,7 +13,7 @@ function ProjectCard({ project, index }: { project: ProjectItem; index: number }
   const isReversed = index % 2 === 1;
 
   return (
-    <motion.article
+    <m.article
       id={project.kind}
       initial={{ opacity: 0, y: 40 }}
       whileInView={{ opacity: 1, y: 0 }}
@@ -119,7 +119,7 @@ function ProjectCard({ project, index }: { project: ProjectItem; index: number }
             {...(project.domain
               ? { href: `https://${project.domain}`, target: '_blank', rel: 'noreferrer' }
               : { href: '#contact' })}
-            className="group/link mt-7 flex w-full items-center justify-center gap-2 rounded-full bg-text-heading px-5 py-3.5 font-display text-sm font-medium text-white shadow-lifted transition-colors hover:bg-brand-primary sm:mt-8 sm:inline-flex sm:w-auto sm:py-3"
+            className="group/link mt-7 flex w-full items-center justify-center gap-2 rounded-full bg-text-heading px-5 py-3.5 font-display text-sm max-[359px]:px-3 max-[359px]:text-[13px] font-medium text-white shadow-lifted transition-colors hover:bg-brand-primary sm:mt-8 sm:inline-flex sm:w-auto sm:py-3"
           >
             {project.domain ? `Visit ${project.domain}` : `Ask about ${project.name}`}
             {project.domain ? (
@@ -136,15 +136,15 @@ function ProjectCard({ project, index }: { project: ProjectItem; index: number }
           </a>
         </div>
 
-        <motion.div
+        <m.div
           whileHover={{ y: -6, rotate: isReversed ? 0.4 : -0.4 }}
           transition={{ type: 'spring', stiffness: 200, damping: 20 }}
           className="min-w-0 [grid-area:mock] lg:self-center"
         >
           <ProjectMockup kind={project.kind} />
-        </motion.div>
+        </m.div>
       </div>
-    </motion.article>
+    </m.article>
   );
 }
 
