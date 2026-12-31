@@ -78,7 +78,7 @@ Blocking time uses software graphics here, so it is not a real-phone figure. INP
 
 ## Waiting for approval
 
-- Phones: show the lightweight orb instead of the 3D one. Saves about 217 kB of the 402 kB and most of the blocking time. Free, but it changes the look on phones.
+- Done on 31 December 2026: phones show the lightweight CSS orb and no longer download the 3D code. Phone download is now 185 kB, JavaScript 102 kB, blocking time 284 ms.
 - Add real-visitor speed monitoring. Possible cost, and a privacy note is needed.
 
 ## Not checked
@@ -89,4 +89,4 @@ Blocking time uses software graphics here, so it is not a real-phone figure. INP
 
 ## Next bottleneck
 
-The 3D orb (217 kB). Check again after changing the hero, or in three months.
+The 3D orb on desktop (217 kB). Check again after changing the hero, or in three months.
