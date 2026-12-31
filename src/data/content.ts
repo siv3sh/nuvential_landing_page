@@ -163,19 +163,19 @@ export const PROJECTS: ProjectItem[] = [
     category: 'Sales AI · Indian SMBs',
     headline: 'Stop guessing who to *call first.*',
     description:
-      'Not another CRM. Upload the Google Sheet or CSV you already keep and get a daily call & WhatsApp list, ranked by what actually converted for your business before.',
+      'Not another CRM. Add the enquiries you already keep in Excel or Google Sheets and get a short daily WhatsApp and call list, ranked by what sold for your business before.',
     features: [
-      'CSV, Excel or live Google Sheet sync, columns auto-matched',
-      'In-browser logistic-regression model scores every lead 0–100',
-      'High / Medium / Low priority with a suggested next step',
-      'One-tap WhatsApp & call from each row, plus scored CSV export',
+      'Import from Excel, CSV or a Google Sheet, columns auto-matched',
+      'Ranked by a model that learns from your own past sales',
+      'A plain reason beside each name, so you know why they’re listed',
+      'One-tap WhatsApp with the message written, and follow-ups remembered',
     ],
     metrics: [
-      { value: '0–100', label: 'Conversion score per lead' },
-      { value: '100', label: 'Free leads to try' },
-      { value: '₹499', label: 'Plans from / month' },
+      { value: '30 days', label: 'Free trial, no card needed' },
+      { value: '100', label: 'People included in the trial' },
+      { value: '₹499', label: 'Plans from, for 30 days' },
     ],
-    tags: ['React', 'TypeScript', 'Supabase', 'Edge Functions', 'Razorpay'],
+    tags: ['React', 'TypeScript', 'Hono', 'MongoDB', 'Razorpay'],
     domain: 'leadscore.nuential.com',
   },
   {

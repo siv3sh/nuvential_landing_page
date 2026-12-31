@@ -168,95 +168,51 @@ function TallyMockup() {
 }
 
 const LEADS = [
-  { name: 'Aarav Sharma', city: 'Mumbai', source: 'Referral', score: 96, priority: 'High' },
-  { name: 'Diya Nair', city: 'Bengaluru', source: 'Referral', score: 94, priority: 'High' },
-  { name: 'Meera Patel', city: 'Pune', source: 'Referral', score: 86, priority: 'High' },
-  { name: 'Saanvi Gupta', city: 'Ahmedabad', source: 'Google Search', score: 82, priority: 'High' },
-  { name: 'Reyansh Menon', city: 'Mumbai', source: 'Google Search', score: 80, priority: 'Medium' },
-  { name: 'Advait Deshmukh', city: 'Delhi', source: 'Walk-in', score: 76, priority: 'Medium' },
-  { name: 'Shaurya Pillai', city: 'Kochi', source: 'Facebook Ads', score: 68, priority: 'Medium' },
+  { name: 'Diya Nair', city: 'Bengaluru', source: 'Referral', reason: 'Wants it soon' },
+  { name: 'Meera Patel', city: 'Pune', source: 'Referral', reason: '6 of 14 past Referral enquiries bought' },
+  { name: 'Saanvi Gupta', city: 'Ahmedabad', source: 'Google', reason: 'Bought from you before' },
+  { name: 'Reyansh Menon', city: 'Mumbai', source: 'Walk-in', reason: 'Walk-in enquiries usually buy more often' },
+  { name: 'Shaurya Pillai', city: 'Kochi', source: 'Instagram', reason: 'Recent enquiry' },
 ] as const;
 
 function LeadScoreMockup() {
   return (
     <BrowserFrame
-      url="leadscore.nuential.com/dashboard"
-      label="LeadScore call list with sample data: leads ranked by score and priority"
+      url="leadscore.nuential.com"
+      label="Illustration of LeadScore with sample data: today’s list of people to contact, each with a reason"
     >
       <div className="space-y-3">
         <div className="flex items-center justify-between gap-3">
-          <div className="flex items-center gap-2">
-            <span className="relative inline-flex h-4 w-7 items-center rounded-full bg-product-leadscore">
-              <span className="absolute right-0.5 h-3 w-3 rounded-full bg-white" />
-            </span>
-            <p className="text-[11px] font-medium text-text-body">
-              Highest scores first. Call or WhatsApp these today.
-            </p>
-          </div>
-        </div>
-
-        <div className="flex flex-wrap gap-1.5">
-          {['All dates', 'All priorities', 'All sources', 'Follow-up'].map((f) => (
-            <span
-              key={f}
-              className="rounded-md border border-border-subtle px-2 py-1 text-[10px] font-medium text-text-body"
-            >
-              {f}
-            </span>
-          ))}
+          <p className="font-display text-sm font-semibold text-text-heading">Who to message today</p>
+          <span className="text-[11px] font-medium text-text-muted">0 of {LEADS.length} done</span>
         </div>
 
         <div className="overflow-hidden rounded-xl border border-border-subtle">
-          <div className="grid grid-cols-[1.5fr_1fr_auto] gap-2 border-b border-border-subtle bg-bg-base px-3 py-2 text-[10px] font-semibold uppercase tracking-wider text-text-muted sm:grid-cols-[1.6fr_1fr_0.8fr_auto]">
-            <span>Lead</span>
-            <span>Score</span>
-            <span>Priority</span>
-            <span className="hidden sm:block">Outreach</span>
-          </div>
-          {LEADS.map((lead) => {
-            const high = lead.priority === 'High';
-            return (
-              <div
-                key={lead.name}
-                className="grid grid-cols-[1.5fr_1fr_auto] items-center gap-2 border-b border-border-subtle px-3 py-2 last:border-b-0 sm:grid-cols-[1.6fr_1fr_0.8fr_auto]"
-              >
-                <div className="min-w-0">
-                  <p className="truncate text-[11px] font-semibold text-text-heading">{lead.name}</p>
-                  <p className="truncate text-[9.5px] text-text-muted">
-                    {lead.source} · {lead.city}
-                  </p>
-                </div>
-                <div className="flex items-center gap-1.5">
-                  <span className="w-5 font-display text-[11px] font-bold text-text-heading">
-                    {lead.score}
+          {LEADS.map((lead) => (
+            <div
+              key={lead.name}
+              className="flex items-center gap-3 border-b border-border-subtle px-3 py-2.5 last:border-b-0"
+            >
+              <div className="min-w-0 flex-1">
+                <p className="truncate text-xs font-semibold text-text-heading">
+                  {lead.name}
+                  <span className="ml-1.5 font-normal text-text-muted">
+                    {lead.source}, {lead.city}
                   </span>
-                  <span className="h-1.5 flex-1 overflow-hidden rounded-full bg-bg-elevated">
-                    <span
-                      className={`block h-full rounded-full ${high ? 'bg-emerald-500' : 'bg-amber-400'}`}
-                      style={{ width: `${lead.score}%` }}
-                    />
-                  </span>
-                </div>
-                <span
-                  className={`w-fit rounded-full border px-2 py-0.5 text-[9.5px] font-semibold ${
-                    high
-                      ? 'border-emerald-200 bg-emerald-50 text-emerald-700'
-                      : 'border-amber-200 bg-amber-50 text-amber-700'
-                  }`}
-                >
-                  {lead.priority}
-                </span>
-                <span className="hidden gap-1.5 text-text-muted sm:flex">
-                  <MessageSquareText size={13} className="text-emerald-600" />
-                  <Phone size={13} />
-                </span>
+                </p>
+                <p className="mt-0.5 text-[11px] text-text-body">{lead.reason}</p>
               </div>
-            );
-          })}
+              <span className="flex shrink-0 items-center gap-1 rounded-full bg-emerald-50 px-2 py-1 text-[11px] font-medium text-emerald-700">
+                <MessageSquareText size={12} />
+                <span className="hidden sm:inline">WhatsApp</span>
+              </span>
+              <Phone size={13} className="shrink-0 text-text-muted" />
+            </div>
+          ))}
         </div>
 
-        <p className="text-center text-[10px] text-text-muted">
-          Sample data. Ranked by a model trained on your own won / lost history.
+        <p className="text-center text-[11px] text-text-muted">
+          Sample data. The order learns from what sold for you before.
         </p>
       </div>
     </BrowserFrame>
