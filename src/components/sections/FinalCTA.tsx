@@ -25,8 +25,25 @@ const EMPTY_FORM: FormData = { name: '', email: '', projectType: '', message: ''
 
 const SEND_TIMEOUT_MS = 15000;
 
-/** Sends the enquiry through Web3Forms, which emails it to CONTACT.email. Throws unless it was accepted. */
+/** Sends the enquiry through our own function (api/contact.js). False if it did not go out. */
+async function sendFromSite(data: FormData) {
+  try {
+    const res = await fetch('/api/contact', {
+      method: 'POST',
+      signal: AbortSignal.timeout(8000),
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(data),
+    });
+    return res.ok && (await res.json()).success === true;
+  } catch {
+    return false;
+  }
+}
+
+/** Sends the enquiry to CONTACT.email, with Web3Forms as the backup. Throws unless it was accepted. */
 async function sendEnquiry(data: FormData, isBot: boolean) {
+  if (!isBot && (await sendFromSite(data))) return;
+
   const res = await fetch('https://api.web3forms.com/submit', {
     method: 'POST',
     signal: AbortSignal.timeout(SEND_TIMEOUT_MS),
@@ -330,7 +347,7 @@ export function FinalCTA() {
                   <ArrowRight size={18} />
                 </button>
                 <p className="text-center text-sm text-text-muted">
-                  Sent to {CONTACT.email} through Web3Forms.
+                  Sent to {CONTACT.email}.
                 </p>
               </m.form>
             )}
