@@ -42,7 +42,7 @@ Blocking time uses software graphics here, so it is not a real-phone figure. INP
 | 13 | Duplicate API calls | Not needed. No API calls. |
 | 14 | Independent requests together | Not needed. No parallel requests. |
 | 15 | Paginate results | Not needed. No result lists. |
-| 16 | Timeouts on outside calls | Already OK. The contact form sends through FormSubmit and gives up after 15 seconds. |
+| 16 | Timeouts on outside calls | Already OK. The contact form sends through Web3Forms and gives up after 15 seconds. |
 | 17 | Background queue | Not needed. No backend. |
 | 18 | Compression | Already OK. Brotli confirmed on the live site. |
 | 19 | N+1 queries | Not needed. No database. |
