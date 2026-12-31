@@ -68,30 +68,31 @@ function whenIdleAfterLoad(callback: () => void) {
 export function Hero3DWrapper({ className = '' }: Hero3DWrapperProps) {
   const containerRef = useRef<HTMLDivElement>(null);
   const [shouldRender3D, setShouldRender3D] = useState(false);
-  const [isCompact, setIsCompact] = useState(false);
+  const [isPhone, setIsPhone] = useState(false);
   const [isStill, setIsStill] = useState(false);
   const [isVisible, setIsVisible] = useState(true);
 
   useEffect(() => {
-    if (!hasWebGL() || prefersDataSaving()) return;
-
+    const phoneQuery = window.matchMedia('(max-width: 768px)');
     const reducedQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
-    const compactQuery = window.matchMedia('(max-width: 768px)');
+    let cancelIdle: (() => void) | undefined;
 
     const update = () => {
-      setIsCompact(compactQuery.matches);
+      setIsPhone(phoneQuery.matches);
       setIsStill(reducedQuery.matches);
+      // Phones keep the CSS orb and never download the 3D code.
+      if (!phoneQuery.matches && !cancelIdle && !prefersDataSaving() && hasWebGL()) {
+        cancelIdle = whenIdleAfterLoad(() => setShouldRender3D(true));
+      }
     };
 
     update();
-    const cancelIdle = whenIdleAfterLoad(() => setShouldRender3D(true));
-
     reducedQuery.addEventListener('change', update);
-    compactQuery.addEventListener('change', update);
+    phoneQuery.addEventListener('change', update);
     return () => {
-      cancelIdle();
+      cancelIdle?.();
       reducedQuery.removeEventListener('change', update);
-      compactQuery.removeEventListener('change', update);
+      phoneQuery.removeEventListener('change', update);
     };
   }, []);
 
@@ -107,10 +108,10 @@ export function Hero3DWrapper({ className = '' }: Hero3DWrapperProps) {
 
   return (
     <div ref={containerRef} className={className}>
-      {shouldRender3D ? (
+      {shouldRender3D && !isPhone ? (
         <Hero3DErrorBoundary>
           <Suspense fallback={<Hero3DFallback />}>
-            <Hero3D compact={isCompact} active={isVisible} still={isStill} />
+            <Hero3D active={isVisible} still={isStill} />
           </Suspense>
         </Hero3DErrorBoundary>
       ) : (
