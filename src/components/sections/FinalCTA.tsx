@@ -1,6 +1,6 @@
 import { useCallback, useRef, useState, type FormEvent } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Mail, ArrowRight, Copy, Check } from 'lucide-react';
+import { Mail, MessageCircle, ArrowRight, Copy, Check } from 'lucide-react';
 import { CONTACT } from '@/data/content';
 
 const EASE = [0.22, 1, 0.36, 1] as const;
@@ -130,13 +130,24 @@ export function FinalCTA() {
             ))}
           </ol>
 
-          <a
-            href={`mailto:${CONTACT.email}`}
-            className="mt-6 inline-flex items-center gap-2 rounded-full border border-border-subtle bg-white px-4 py-3 text-sm font-medium text-text-heading shadow-soft transition-colors hover:border-border-strong sm:mt-8 sm:py-2.5"
-          >
-            <Mail size={16} className="text-brand-primary" />
-            {CONTACT.email}
-          </a>
+          <div className="mt-6 flex flex-wrap gap-3 sm:mt-8">
+            <a
+              href={CONTACT.whatsappUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-2 rounded-full bg-emerald-700 px-5 py-3 text-sm font-medium text-white shadow-soft transition-colors hover:bg-emerald-800 sm:py-2.5"
+            >
+              <MessageCircle size={16} aria-hidden="true" />
+              Chat on WhatsApp
+            </a>
+            <a
+              href={`mailto:${CONTACT.email}`}
+              className="inline-flex items-center gap-2 rounded-full border border-border-subtle bg-white px-4 py-3 text-sm font-medium text-text-heading shadow-soft transition-colors hover:border-border-strong sm:py-2.5"
+            >
+              <Mail size={16} className="text-brand-primary" />
+              {CONTACT.email}
+            </a>
+          </div>
         </motion.div>
 
         <motion.div

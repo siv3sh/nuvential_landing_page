@@ -290,6 +290,8 @@ export const CONTACT = {
   subheading: "Let's build it.",
   description: 'Tell us about your project. We usually reply within two working days.',
   email: 'hello@nuential.com',
+  /** WhatsApp only (+91 94007 12298), shared by every Nuential product. */
+  whatsappUrl: `https://wa.me/919400712298?text=${encodeURIComponent('Hi Nuential, I have a question')}`,
   nextSteps: [
     'A short call to understand your idea and your users',
     'A clear scope, timeline and estimate you can review',
