@@ -173,7 +173,7 @@ export const PROJECTS: ProjectItem[] = [
     metrics: [
       { value: '0–100', label: 'Conversion score per lead' },
       { value: '100', label: 'Free leads to try' },
-      { value: '₹1,999', label: 'Plans from / month' },
+      { value: '₹499', label: 'Plans from / month' },
     ],
     tags: ['React', 'TypeScript', 'Supabase', 'Edge Functions', 'Razorpay'],
     domain: 'leadscore.nuential.com',
