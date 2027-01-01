@@ -8,6 +8,7 @@ import { Services } from '@/components/sections/Services';
 import { Work } from '@/components/sections/Work';
 import { Process } from '@/components/sections/Process';
 import { WhyNuential } from '@/components/sections/WhyNuential';
+import { Questions } from '@/components/sections/Questions';
 import { FinalCTA } from '@/components/sections/FinalCTA';
 import { Footer } from '@/components/sections/Footer';
 
@@ -33,6 +34,7 @@ function App() {
           <Services />
           <Process />
           <WhyNuential />
+          <Questions />
           <FinalCTA />
         </main>
         <Footer />

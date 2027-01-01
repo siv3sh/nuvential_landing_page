@@ -285,6 +285,39 @@ export const WHY_SECTION = {
   subheading: 'We earn your trust through work, not promises.',
 };
 
+export const QUESTIONS = [
+  {
+    question: 'What does Nuential build?',
+    answer:
+      'Nuential builds websites, web apps, mobile apps and AI tools for businesses, from the first idea to launch. We are based in India and also run our own products: Tally, LeadScore and Nuential Store are live today.',
+  },
+  {
+    question: 'How much does an app or website cost?',
+    answer:
+      'It depends on what you need, so we give you an estimate to review before we build. The main things that raise the cost are the number of screens, sign-in and payments, separate phone apps, AI features, and connecting to software you already use. Starting with only the most important part keeps the first bill smaller.',
+  },
+  {
+    question: 'How long does it take?',
+    answer:
+      'That depends on the size of the project. After a short call, we send you a clear scope and timeline. While we build, you see a working demo every week, so you always know how far along it is.',
+  },
+  {
+    question: 'I only have an idea. Can I still start?',
+    answer:
+      'Yes. Tell us the problem you want to solve and who it is for. We help you decide what the first version needs and what can wait.',
+  },
+  {
+    question: 'Can you add AI to software I already have?',
+    answer:
+      'Often, yes. Common examples are answering questions from your own documents, sorting enquiries and automating repeated work. We look at your software and data first, and tell you if AI is not the right answer.',
+  },
+  {
+    question: 'What happens after launch?',
+    answer:
+      'We can stay on to fix problems, make changes and add features. What is included is agreed with you as part of the scope.',
+  },
+];
+
 export const CONTACT = {
   heading: 'Have an idea?',
   subheading: "Let's build it.",
@@ -316,6 +349,7 @@ export const FOOTER = {
     { label: 'Services', href: '#services' },
     { label: 'Work', href: '#work' },
     { label: 'Process', href: '#process' },
+    { label: 'Questions', href: '#questions' },
     { label: 'Contact', href: '#contact' },
   ],
   products: [
@@ -347,6 +381,11 @@ export const SECTIONS = {
     badge: 'How we work',
     heading: 'A process you *can follow*',
     subheading: 'Four phases, each with clear deliverables and visible progress.',
+  },
+  questions: {
+    badge: 'Questions',
+    heading: 'Before you *get in touch*',
+    subheading: 'Short answers on cost, time and how to start.',
   },
 } as const;
 
