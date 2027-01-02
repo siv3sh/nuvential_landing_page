@@ -67,7 +67,7 @@ export function Process() {
                       isLeft ? 'lg:pr-12 lg:text-right' : 'lg:pl-12'
                     }`}
                   >
-                    <div className="rounded-3xl border border-border-subtle bg-white p-5 shadow-soft transition-all duration-300 hover:-translate-y-1 hover:shadow-lifted sm:p-6">
+                    <div className="rounded-3xl border border-border-subtle bg-white p-5 shadow-soft transition-shadow duration-300 hover:shadow-lifted sm:p-6">
                       <div
                         className={`flex items-center gap-3 ${
                           isLeft ? 'lg:flex-row-reverse lg:justify-start' : ''

@@ -31,7 +31,7 @@ export function WhyNuential() {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, margin: '-60px' }}
                 transition={{ duration: 0.6, ease: EASE, delay: i * 0.1 }}
-                className="group flex gap-4 rounded-3xl border border-border-subtle bg-white p-5 shadow-soft transition-all duration-300 hover:-translate-y-1 hover:shadow-lifted sm:block sm:p-6"
+                className="group flex gap-4 rounded-3xl border border-border-subtle bg-white p-5 shadow-soft transition-shadow duration-300 hover:shadow-lifted sm:block sm:p-6"
               >
                 <div
                   className={`inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl ring-1 transition-transform duration-300 group-hover:scale-110 sm:mb-5 ${CARD_TONES[i % CARD_TONES.length]}`}

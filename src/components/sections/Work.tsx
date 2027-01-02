@@ -136,13 +136,10 @@ function ProjectCard({ project, index }: { project: ProjectItem; index: number }
           </a>
         </div>
 
-        <m.div
-          whileHover={{ y: -6, rotate: isReversed ? 0.4 : -0.4 }}
-          transition={{ type: 'spring', stiffness: 200, damping: 20 }}
-          className="min-w-0 [grid-area:mock] lg:self-center"
-        >
+        {/* No movement on hover: scrolling passes cards under the mouse, which made their letters twitch. */}
+        <div className="min-w-0 [grid-area:mock] lg:self-center">
           <ProjectMockup kind={project.kind} />
-        </m.div>
+        </div>
       </div>
     </m.article>
   );
