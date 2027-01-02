@@ -1,7 +1,6 @@
 import { m, type Variants } from 'framer-motion';
 import { SERVICES, SECTIONS, type ServiceItem } from '@/data/content';
 import { SectionHeading } from '@/components/ui/SectionHeading';
-import { TiltCard } from '@/components/ui/TiltCard';
 
 const EASE = [0.22, 1, 0.36, 1] as const;
 
@@ -55,30 +54,28 @@ function ServiceCard({ service, index }: { service: ServiceItem; index: number }
       viewport={{ once: true, margin: '-60px' }}
       className={service.span ?? ''}
     >
-      <TiltCard className="h-full" maxTilt={4}>
+      <div
+        className={`group relative h-full overflow-hidden rounded-3xl border border-border-subtle bg-white p-6 shadow-soft transition-all duration-300 hover:shadow-lifted sm:p-8 ${accent.hover}`}
+      >
         <div
-          className={`group relative h-full overflow-hidden rounded-3xl border border-border-subtle bg-white p-6 shadow-soft transition-all duration-300 hover:shadow-lifted sm:p-8 ${accent.hover}`}
+          className={`pointer-events-none absolute -right-16 -top-16 h-48 w-48 rounded-full bg-gradient-to-br ${accent.wash} to-transparent blur-2xl transition-opacity duration-500 ${
+            service.span ? 'opacity-100' : 'opacity-0 group-hover:opacity-100'
+          }`}
+        />
+
+        <div
+          className={`relative inline-flex h-11 w-11 items-center justify-center rounded-2xl ring-1 sm:h-12 sm:w-12 ${accent.icon}`}
         >
-          <div
-            className={`pointer-events-none absolute -right-16 -top-16 h-48 w-48 rounded-full bg-gradient-to-br ${accent.wash} to-transparent blur-2xl transition-opacity duration-500 ${
-              service.span ? 'opacity-100' : 'opacity-0 group-hover:opacity-100'
-            }`}
-          />
-
-          <div
-            className={`relative inline-flex h-11 w-11 items-center justify-center rounded-2xl ring-1 sm:h-12 sm:w-12 ${accent.icon}`}
-          >
-            <Icon size={22} />
-          </div>
-
-          <div className="relative mt-5 sm:mt-6">
-            <h3 className="text-lg font-semibold text-text-heading sm:text-xl">{service.title}</h3>
-            <p className="mt-2 max-w-md text-[15px] leading-relaxed text-text-body sm:mt-3 sm:text-base">
-              {service.description}
-            </p>
-          </div>
+          <Icon size={22} />
         </div>
-      </TiltCard>
+
+        <div className="relative mt-5 sm:mt-6">
+          <h3 className="text-lg font-semibold text-text-heading sm:text-xl">{service.title}</h3>
+          <p className="mt-2 max-w-md text-[15px] leading-relaxed text-text-body sm:mt-3 sm:text-base">
+            {service.description}
+          </p>
+        </div>
+      </div>
     </m.div>
   );
 }
